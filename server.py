@@ -219,7 +219,7 @@ def init_db():
             "'admin@bijto.com',?, '', 'Delhi')", (hash_pw("Admin@12345"),))
         conn.execute(
             "INSERT INTO users(role,name,email,pass_hash,phone,city) VALUES('student','Demo Student',"
-            "'student@bijto.com',?, '9876543210', 'Delhi')", (hash_pw("Student@123"),))
+            "'student@bijto.com',?, '', 'Delhi')", (hash_pw("Student@123"),))
         tutors = []
         if os.path.exists(SEED_PATH):
             try:

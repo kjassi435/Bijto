@@ -21,10 +21,10 @@ IMPORTANT — CHANGE THESE BEFORE GOING LIVE
 ------------------------------------------
 1. Replace https://www.bijto.com in every file with your real domain
    (search & replace "www.bijto.com" across all .html files + sitemap.xml)
-2. Update contact details: phone +91 98765 43210, emails hello@bijto.com /
-   tutors@bijto.com / billing@bijto.com and the New Delhi office address
+2. Confirm email addresses: hello@bijto.com / tutors@bijto.com / billing@bijto.com
+   (phone +91 99977 37032 and the Budaun, UP address are already updated)
 3. Add real social media URLs (facebook.com/bijto etc. are placeholders)
-4. Update the Grievance Officer name in privacy-policy.html
+4. Add the real Grievance Officer name in privacy-policy.html (currently only the role is mentioned)
 5. Update statistics (tutor/student counts) once you have real numbers
 6. Submit sitemap.xml to Google Search Console after domain is live
 
