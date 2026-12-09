@@ -25,7 +25,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, unquote, urlparse
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE, "bijto.db")
+DB_PATH = os.environ.get("BIJTO_DB_PATH") or os.path.join(BASE, "bijto.db")
 SEED_PATH = os.path.join(BASE, "seed.json")
 PORT = int(os.environ.get("PORT", "8000"))
 
