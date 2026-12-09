@@ -93,8 +93,8 @@
   "mode": [
    "Online"
   ],
-  "city": "Mumbai",
-  "locality": "Andheri West",
+  "city": "Gurugram",
+  "locality": "Sector 29",
   "verified": true,
   "response": "3 hrs",
   "demo": true,
@@ -130,8 +130,8 @@
    "Online",
    "Institute"
   ],
-  "city": "Bengaluru",
-  "locality": "Whitefield",
+  "city": "Noida",
+  "locality": "Sector 62",
   "verified": true,
   "response": "1 hr",
   "demo": true,
@@ -164,8 +164,8 @@
    "Home Tuition",
    "Online"
   ],
-  "city": "Lucknow",
-  "locality": "Gomti Nagar",
+  "city": "Ghaziabad",
+  "locality": "Vaishali",
   "verified": true,
   "response": "2 hrs",
   "demo": true,
@@ -198,8 +198,8 @@
    "Home Tuition",
    "Online"
   ],
-  "city": "Pune",
-  "locality": "Baner",
+  "city": "Faridabad",
+  "locality": "Sector 15",
   "verified": true,
   "response": "4 hrs",
   "demo": true,
@@ -233,8 +233,8 @@
    "Home Tuition",
    "Institute"
   ],
-  "city": "Chennai",
-  "locality": "Mylapore",
+  "city": "Delhi",
+  "locality": "Mayur Vihar",
   "verified": true,
   "response": "5 hrs",
   "demo": true,
@@ -268,8 +268,8 @@
    "Home Tuition",
    "Online"
   ],
-  "city": "Jaipur",
-  "locality": "Malviya Nagar",
+  "city": "Ghaziabad",
+  "locality": "Indirapuram",
   "verified": true,
   "response": "3 hrs",
   "demo": true,
@@ -336,8 +336,8 @@
    "Online",
    "Institute"
   ],
-  "city": "Kolkata",
-  "locality": "Salt Lake",
+  "city": "Delhi",
+  "locality": "Laxmi Nagar",
   "verified": true,
   "response": "1 hr",
   "demo": true,
@@ -371,8 +371,8 @@
    "Home Tuition",
    "Online"
   ],
-  "city": "Bengaluru",
-  "locality": "Indiranagar",
+  "city": "Gurugram",
+  "locality": "Sector 56",
   "verified": true,
   "response": "4 hrs",
   "demo": true,
@@ -474,8 +474,8 @@
    "Home Tuition",
    "Online"
   ],
-  "city": "Kolkata",
-  "locality": "Ballygunge",
+  "city": "Noida",
+  "locality": "Sector 50",
   "verified": true,
   "response": "3 hrs",
   "demo": true,
@@ -508,8 +508,8 @@
   "mode": [
    "Institute"
   ],
-  "city": "Hyderabad",
-  "locality": "Gachibowli",
+  "city": "Faridabad",
+  "locality": "Sector 21",
   "verified": true,
   "response": "6 hrs",
   "demo": false,
@@ -559,7 +559,7 @@
   "id": "karan-malhotra",
   "name": "Karan Malhotra",
   "img": "images/tutor-m10.jpg",
-  "qual": "MBA — NMIMS Mumbai",
+  "qual": "MBA — NMIMS",
   "exp": 7,
   "fee": 650,
   "rating": 4.6,

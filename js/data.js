@@ -60,12 +60,9 @@ BIJTO.categories = [
 
 /* ---------- Popular cities ---------- */
 BIJTO.cities = [
-  { name: "Delhi", tutors: 2400 }, { name: "Mumbai", tutors: 2100 },
-  { name: "Bengaluru", tutors: 1950 }, { name: "Hyderabad", tutors: 1650 },
-  { name: "Chennai", tutors: 1400 }, { name: "Pune", tutors: 1250 },
-  { name: "Kolkata", tutors: 1100 }, { name: "Ahmedabad", tutors: 850 },
-  { name: "Jaipur", tutors: 780 }, { name: "Lucknow", tutors: 720 },
-  { name: "Gurugram", tutors: 640 }, { name: "Noida", tutors: 590 }
+  { name: "Delhi", tutors: 2400 }, { name: "Gurugram", tutors: 640 },
+  { name: "Noida", tutors: 590 }, { name: "Ghaziabad", tutors: 510 },
+  { name: "Faridabad", tutors: 480 }
 ];
 
 /* ---------- Tutors ----------
@@ -98,7 +95,7 @@ BIJTO.tutors = [
     qual: "MA English, CELTA certified", exp: 8, fee: 450, rating: 4.7, reviews: 98,
     cat: "languages", subs: ["Spoken English", "IELTS Coaching"],
     subjects: ["Spoken English", "IELTS", "Personality Development"],
-    mode: ["Online"], city: "Mumbai", locality: "Andheri West",
+    mode: ["Online"], city: "Gurugram", locality: "Sector 29",
     verified: true, response: "3 hrs", demo: true,
     about: "CELTA-certified English trainer helping students and working professionals become confident English speakers. I specialize in fluency-building, pronunciation correction and interview preparation. IELTS students trained by me average Band 7.5+.",
     highlights: ["10,000+ hours of spoken English training", "Free level assessment before you join", "Weekend batches for working professionals"]
@@ -108,7 +105,7 @@ BIJTO.tutors = [
     qual: "MCA, 14 yrs industry experience", exp: 14, fee: 700, rating: 4.9, reviews: 312,
     cat: "it", subs: ["Python Training", "Java Training", "Web Development"],
     subjects: ["Python", "Java", "Web Development", "Data Structures"],
-    mode: ["Online", "Institute"], city: "Bengaluru", locality: "Whitefield",
+    mode: ["Online", "Institute"], city: "Noida", locality: "Sector 62",
     verified: true, response: "1 hr", demo: true,
     about: "Software architect turned full-time trainer. I teach Python, Java and full-stack web development from absolute basics to interview-level. My project-based curriculum includes 8 real-world apps that students add to their portfolio. 500+ students placed in IT companies.",
     highlights: ["Live coding — every class is hands-on", "8 portfolio projects + GitHub reviews", "Interview preparation & resume building included"]
@@ -118,7 +115,7 @@ BIJTO.tutors = [
     qual: "M.Sc Zoology, B.Ed", exp: 6, fee: 550, rating: 4.8, reviews: 167,
     cat: "exam", subs: ["NEET Coaching"],
     subjects: ["Biology", "NEET", "Class 9-10 Science"],
-    mode: ["Home Tuition", "Online"], city: "Lucknow", locality: "Gomti Nagar",
+    mode: ["Home Tuition", "Online"], city: "Ghaziabad", locality: "Vaishali",
     verified: true, response: "2 hrs", demo: true,
     about: "NEET Biology specialist with 6 years of experience. I teach NCERT line-by-line with NEET-pattern MCQ practice. My revision capsules and diagram-based notes help students retain the full syllabus. Average score improvement of my students: 40+ marks in Biology.",
     highlights: ["NCERT line-by-line coverage", "Chapter-wise NEET PYQ discussion", "Regular parent-teacher meetings"]
@@ -128,7 +125,7 @@ BIJTO.tutors = [
     qual: "Grade 8 Guitar — Trinity College London", exp: 7, fee: 600, rating: 4.9, reviews: 145,
     cat: "music", subs: ["Guitar Classes"],
     subjects: ["Guitar", "Ukulele", "Music Theory"],
-    mode: ["Home Tuition", "Online"], city: "Pune", locality: "Baner",
+    mode: ["Home Tuition", "Online"], city: "Faridabad", locality: "Sector 15",
     verified: true, response: "4 hrs", demo: true,
     about: "Trinity College London certified guitarist teaching acoustic and electric guitar. Whether you want to play Bollywood songs around a campfire or clear Trinity grades, I design a track for you. First class includes a free demo where you play your first chord!",
     highlights: ["Learn 3 songs in your first month", "Trinity grade exam preparation", "Flexible schedule — weekday & weekend slots"]
@@ -138,7 +135,7 @@ BIJTO.tutors = [
     qual: "MA Dance — Nritya Visharad", exp: 15, fee: 700, rating: 5.0, reviews: 88,
     cat: "dance", subs: ["Bharatanatyam", "Kathak"],
     subjects: ["Bharatanatyam", "Kathak", "Stage Performance"],
-    mode: ["Home Tuition", "Institute"], city: "Chennai", locality: "Mylapore",
+    mode: ["Home Tuition", "Institute"], city: "Delhi", locality: "Mayur Vihar",
     verified: true, response: "5 hrs", demo: true,
     about: "Classical dancer with 15 years of teaching experience in Bharatanatyam and Kathak. My students have performed at prestigious sabhas and cleared Arangetram milestones. I focus on strong adavus, expressive abhinaya and stage confidence for kids and adults alike.",
     highlights: ["Arangetram training available", "Small batches — max 6 students", "Annual stage performance for all students"]
@@ -148,7 +145,7 @@ BIJTO.tutors = [
     qual: "M.Com, MBA (Finance)", exp: 8, fee: 450, rating: 4.6, reviews: 76,
     cat: "academic", subs: ["Class 11-12 Commerce", "B.Com Tuition"],
     subjects: ["Accountancy", "Economics", "Business Studies"],
-    mode: ["Home Tuition", "Online"], city: "Jaipur", locality: "Malviya Nagar",
+    mode: ["Home Tuition", "Online"], city: "Ghaziabad", locality: "Indirapuram",
     verified: true, response: "3 hrs", demo: true,
     about: "Accountancy teacher making debits and credits fun for Class 11-12 and B.Com students. I emphasize journal-to-balance-sheet mastery with 500+ practice questions per chapter. 100% of my Class 12 students passed with distinction in Accountancy last year.",
     highlights: ["Chapter-wise formula sheets", "Case-study based economics teaching", "Crash course before board exams"]
@@ -168,7 +165,7 @@ BIJTO.tutors = [
     qual: "MBA — IIM Calcutta", exp: 10, fee: 900, rating: 4.8, reviews: 203,
     cat: "exam", subs: ["CAT Coaching"],
     subjects: ["CAT Quantitative Aptitude", "LR-DI", "GMAT"],
-    mode: ["Online", "Institute"], city: "Kolkata", locality: "Salt Lake",
+    mode: ["Online", "Institute"], city: "Delhi", locality: "Laxmi Nagar",
     verified: true, response: "1 hr", demo: true,
     about: "IIM Calcutta alumnus mentoring CAT aspirants for a decade. My 99.5+ percentile strategies for Quant and LR-DI are built on pattern recognition, not formulas. Small batches of 12 students only, so every doubt gets answered.",
     highlights: ["99.5+ percentile shortcuts & techniques", "20 full-length mock tests with analysis", "GD-PI-WAT prep after results"]
@@ -178,7 +175,7 @@ BIJTO.tutors = [
     qual: "MA Vocal Music — Prayag Sangeet Samiti", exp: 11, fee: 550, rating: 4.9, reviews: 120,
     cat: "music", subs: ["Vocal Singing", "Harmonium"],
     subjects: ["Vocal Singing", "Hindustani Classical", "Karaoke Training"],
-    mode: ["Home Tuition", "Online"], city: "Bengaluru", locality: "Indiranagar",
+    mode: ["Home Tuition", "Online"], city: "Gurugram", locality: "Sector 56",
     verified: true, response: "4 hrs", demo: true,
     about: "Hindustani classical vocalist teaching singing to kids and adults for 11 years. From sargam basics to stage-ready Bollywood performances — I build both technique and confidence. Regular riyaad structure and monthly recordings to track improvement.",
     highlights: ["Voice training + classical foundation", "Record your own song every month", "Preparation for reality show auditions"]
@@ -208,7 +205,7 @@ BIJTO.tutors = [
     qual: "BFA — College of Art, Delhi", exp: 6, fee: 500, rating: 4.7, reviews: 91,
     cat: "hobby", subs: ["Drawing Classes", "Painting Classes"],
     subjects: ["Sketching", "Watercolor", "Acrylic Painting"],
-    mode: ["Home Tuition", "Online"], city: "Kolkata", locality: "Ballygunge",
+    mode: ["Home Tuition", "Online"], city: "Noida", locality: "Sector 50",
     verified: true, response: "3 hrs", demo: true,
     about: "Professional artist teaching drawing and painting to kids (5+) and adults. From pencil shading to watercolor landscapes — I structure every level with demonstrations and personal feedback. My students have won multiple inter-school art competitions.",
     highlights: ["All materials guidance provided", "Portfolio preparation for design entrances (NID/NIFT)", "Small groups of 5 students"]
@@ -218,7 +215,7 @@ BIJTO.tutors = [
     qual: "B.Sc Sports Science — NIS Certified", exp: 9, fee: 500, rating: 4.7, reviews: 112,
     cat: "sports", subs: ["Cricket Coaching", "Personal Fitness Training"],
     subjects: ["Cricket", "Fitness Training", "Athletic Conditioning"],
-    mode: ["Institute"], city: "Hyderabad", locality: "Gachibowli",
+    mode: ["Institute"], city: "Faridabad", locality: "Sector 21",
     verified: true, response: "6 hrs", demo: false,
     about: "NIS-certified cricket coach and fitness trainer. I run structured weekend cricket batches for ages 8-18 covering batting technique, bowling action and fielding drills with video analysis. Personal fitness sessions focus on strength, mobility and injury prevention.",
     highlights: ["Video analysis of batting & bowling", "Turf and net practice facility", "Match exposure every month"]
@@ -235,7 +232,7 @@ BIJTO.tutors = [
   },
   {
     id: "karan-malhotra", name: "Karan Malhotra", img: "images/tutor-m10.jpg",
-    qual: "MBA — NMIMS Mumbai", exp: 7, fee: 650, rating: 4.6, reviews: 68,
+    qual: "MBA — NMIMS", exp: 7, fee: 650, rating: 4.6, reviews: 68,
     cat: "it", subs: ["Digital Marketing", "MS Excel"],
     subjects: ["Digital Marketing", "MS Excel", "Google Ads", "SEO"],
     mode: ["Online", "Institute"], city: "Noida", locality: "Sector 62",
@@ -259,15 +256,15 @@ BIJTO.tutors = [
 BIJTO.testimonials = [
   { img: "images/parent-f1.jpg", name: "Ritu Malhotra", role: "Parent of Class 8 student", city: "New Delhi", stars: 5,
     text: "I found a wonderful Maths tutor for my son within 2 days of posting on BIJTO. The free demo class helped us decide before paying anything. His school score jumped from 62% to 89% in one term!" },
-  { img: "images/student-m2.jpg", name: "Ankit Sharma", role: "NEET Aspirant", city: "Kanpur", stars: 5,
+  { img: "images/student-m2.jpg", name: "Ankit Sharma", role: "NEET Aspirant", city: "Ghaziabad", stars: 5,
     text: "My Biology teacher from BIJTO cleared every NCERT line for me and gave unlimited doubts support. The per-topic tests were exactly like NEET. I improved my mock score by 80 marks in 3 months." },
   { img: "images/student-f1.jpg", name: "Sanya Kapoor", role: "Class 10 Student", city: "Gurugram", stars: 5,
     text: "I was scared of Science. My tutor explains everything with real examples and never rushes. I scored 94 in my Class 10 board Science paper — my parents were shocked!" },
-  { img: "images/parent-m1.jpg", name: "Rahul Tiwari", role: "Parent of Class 6 student", city: "Lucknow", stars: 4,
+  { img: "images/parent-m1.jpg", name: "Rahul Tiwari", role: "Parent of Class 6 student", city: "Noida", stars: 4,
     text: "Booked spoken English classes for my daughter. The teacher was verified and experienced. Liked that I could read genuine reviews before booking the free demo. Customer support responded quickly too." },
-  { img: "images/student-f2.jpg", name: "Pooja Nair", role: "Guitar Student", city: "Kochi", stars: 5,
+  { img: "images/student-f2.jpg", name: "Pooja Nair", role: "Guitar Student", city: "Faridabad", stars: 5,
     text: "Started guitar at 28 — was nervous! My tutor was so patient. I played my first full song in 3 weeks and now my whole family does weekend jam sessions. Best decision ever." },
-  { img: "images/tutor-m3.jpg", name: "Arjun Mehta", role: "Guitar Tutor on BIJTO", city: "Pune", stars: 5,
+  { img: "images/tutor-m3.jpg", name: "Arjun Mehta", role: "Guitar Tutor on BIJTO", city: "Gurugram", stars: 5,
     text: "As a tutor, BIJTO's per-lead model is perfect — no commission on my fee, ever. During launch I got every lead free. I filled my weekend slots within a month with genuine students nearby." }
 ];
 
