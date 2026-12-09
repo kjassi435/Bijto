@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="188" height="44" viewBox="0 0 188 44" role="img" aria-label="BIJTO logo">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F04352"/><stop offset="1" stop-color="#C21830"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="42" height="42" rx="11" fill="url(#lg)"/>
+  <rect x="1" y="1" width="42" height="42" rx="11" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.5"/>
+  <path d="M22 8.5 8.8 14.2 22 19.9l13.2-5.7z" fill="#fff"/>
+  <path d="M13.6 18v6.6c0 2.9 3.8 5.2 8.4 5.2s8.4-2.3 8.4-5.2V18l-8.4 3.6z" fill="#fff"/>
+  <rect x="32.8" y="15.4" width="2.4" height="8.2" rx="1.2" fill="#fff"/>
+  <circle cx="34" cy="26" r="2.4" fill="#fff"/>
+  <text x="54" y="30.5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" fill="#C21830" letter-spacing="1">BIJTO</text>
+</svg>
