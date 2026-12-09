@@ -2,10 +2,24 @@
    BIJTO — js/main.js  |  UI interactions + renderers
    Works on every page; every init is guarded by existence.
    ========================================================== */
-(function () {
+(async function () {
   "use strict";
   const $ = (s, c) => (c || document).querySelector(s);
   const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+  const escHtml = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  async function loadTutors() {
+    try {
+      const r = await fetch("/api/tutors");
+      if (r.ok) { const d = await r.json(); if (d.tutors && d.tutors.length) return d.tutors; }
+    } catch (e) { /* file:// ya preview: static fallback */ }
+    return BIJTO.tutors;
+  }
+  const ALL_TUTORS = await loadTutors();
+  window.BIJTO_ME = null;
+  try {
+    const r = await fetch("/api/auth/me");
+    if (r.ok) window.BIJTO_ME = (await r.json()).user || null;
+  } catch (e) { /* demo mode */ }
 
   /* ---------- toast ---------- */
   let toastEl = null, toastTimer = null;
@@ -28,6 +42,17 @@
     const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  /* ---------- auth state in topbar ---------- */
+  if (window.BIJTO_ME) {
+    const tr = $(".topbar-right");
+    const dash = window.BIJTO_ME.role === "admin" ? ["admin.html", "Admin Panel"]
+      : window.BIJTO_ME.role === "teacher" ? ["teacher-dashboard.html", "Teacher Panel"]
+      : ["student-dashboard.html", "My Panel"];
+    if (tr) tr.innerHTML = `<span style="color:#fff;font-weight:600">Namaste, ${escHtml(window.BIJTO_ME.name.split(" ")[0])}</span><a href="${dash[0]}">${dash[1]}</a><a href="#" id="logoutLink">Logout</a>`;
+    const lo = $("#logoutLink");
+    if (lo) lo.addEventListener("click", async e => { e.preventDefault(); try { await fetch("/api/auth/logout", { method: "POST" }); } catch (_) {} location.reload(); });
   }
 
   /* ---------- mobile drawer ---------- */
@@ -178,6 +203,42 @@
     });
   }
 
+  /* ---------- real auth / API forms ---------- */
+  async function apiPost(path, data) {
+    const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "Server se connect nahi ho paya — ye sirf design preview hai, full test ke liye Render/localhost wala link use karein");
+    return d;
+  }
+  function formData(form) { return Object.fromEntries(new FormData(form).entries()); }
+  function dashUrl(role) { return role === "admin" ? "admin.html" : role === "teacher" ? "teacher-dashboard.html" : "student-dashboard.html"; }
+  function wireAuthForm(id, path, extra) {
+    const f = $("#" + id);
+    if (!f) return;
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      const btn = $("[type=submit]", f);
+      if (btn) btn.disabled = true;
+      try {
+        const d = await apiPost(path, { ...formData(f), ...extra });
+        BIJTO.toast(d.message || "Ho gaya!");
+        setTimeout(() => { location.href = dashUrl(d.user.role); }, 900);
+      } catch (err) {
+        BIJTO.toast(err.message);
+        if (btn) btn.disabled = false;
+      }
+    });
+  }
+  wireAuthForm("studentRegisterForm", "/api/auth/register", { role: "student" });
+  wireAuthForm("tutorRegisterForm", "/api/auth/register", { role: "teacher" });
+  wireAuthForm("loginForm", "/api/auth/login", {});
+  const cForm = $("#contactForm");
+  if (cForm) cForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    try { const d = await apiPost("/api/contact", formData(cForm)); BIJTO.toast(d.message); cForm.reset(); }
+    catch (err) { BIJTO.toast(err.message); }
+  });
+
   /* ---------- generic form validation (demo submit) ---------- */
   $$("form[data-demo]").forEach(form => {
     form.addEventListener("submit", e => {
@@ -218,7 +279,7 @@
   const ft = $("#featuredTutors");
   if (ft) {
     const pick = ["priya-sharma", "rahul-verma", "vikram-singh", "anjali-gupta", "kavita-rao", "arjun-mehta", "neha-joshi", "deepak-yadav"];
-    ft.innerHTML = BIJTO.tutors.filter(t => pick.includes(t.id)).map(BIJTO.tutorCard).join("");
+    ft.innerHTML = ALL_TUTORS.filter(t => pick.includes(t.id)).map(BIJTO.tutorCard).join("");
     ft.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
   }
 
@@ -255,7 +316,7 @@
       maxFee: 2000, minRating: 0, sort: "rating"
     };
 
-    const filter = () => BIJTO.tutors.filter(t => {
+    const filter = () => ALL_TUTORS.filter(t => {
       if (state.cat && t.cat !== state.cat) return false;
       if (state.city && t.city.toLowerCase() !== state.city.toLowerCase()) return false;
       if (state.mode && !t.mode.some(m => m.toLowerCase().includes(state.mode.toLowerCase()))) return false;
@@ -299,11 +360,13 @@
         state.city = city ? city.value : "";
         const mode = $('input[name="fmode"]:checked', fForm);
         state.mode = mode ? mode.value : "";
+        const rate = $('input[name="frate"]:checked', fForm);
+        state.minRating = rate ? parseFloat(rate.value) || 0 : 0;
         render();
       });
       /* preselect from URL */
       if (state.cat) { const i = $(`input[name="fcat"][value="${state.cat}"]`, fForm); if (i) i.checked = true; }
-      if (state.city) { const i = $(`input[name="fcity"]`, fForm); if (i && i.value.toLowerCase() === state.city.toLowerCase()) i.checked = true; }
+      if (state.city) { $$('input[name="fcity"]', fForm).forEach(i => { if (i.value.toLowerCase() === state.city.toLowerCase()) i.checked = true; }); }
       $(".f-clear", fForm)?.addEventListener("click", () => {
         $$("input", fForm).forEach(i => { if (i.type === "checkbox" && i.value !== state.cat) i.checked = false; });
         const feeR = $("#feeRange"); if (feeR) { feeR.value = 2000; $("#feeRangeVal").textContent = "Any"; }
@@ -344,7 +407,7 @@
     if (subsWrap) subsWrap.innerHTML = cat.subs.map(s =>
       `<a class="chip${s === sub ? " active" : ""}" href="category-detail.html?cat=${catId}&sub=${encodeURIComponent(s)}">${s}</a>`).join("");
 
-    const list = BIJTO.tutors.filter(t => t.cat === cat.id && (!sub || t.subs.includes(sub)));
+    const list = ALL_TUTORS.filter(t => t.cat === cat.id && (!sub || t.subs.includes(sub)));
     const catList = $("#cd-tutors");
     if (catList) {
       catList.innerHTML = list.length
@@ -364,7 +427,7 @@
   if (pf) {
     const params = new URLSearchParams(location.search);
     const id = params.get("id") || "priya-sharma";
-    const t = BIJTO.tutors.find(x => x.id === id) || BIJTO.tutors[0];
+    const t = ALL_TUTORS.find(x => x.id === id) || ALL_TUTORS[0] || BIJTO.tutors[0];
     document.title = `${t.name} — ${t.subjects[0]} Tutor in ${t.city} | BIJTO`;
     $("#pf-render").innerHTML = `
       <div class="prose">
@@ -381,13 +444,7 @@
           <div><div><b>${t.locality}, ${t.city}</b><small>Teaching location — ${t.mode.join(" & ")}</small></div></div>
         </div>
         <h3>Reviews from students</h3>
-        <div style="display:grid;gap:14px">
-          ${BIJTO.testimonials.slice(0, 3).map(r => `
-            <div class="rev">
-              <div class="rev-head"><img src="${r.img}" alt="${r.name}"><div><b>${r.name}</b><small>${r.role}, ${r.city}</small></div></div>
-              <span class="stars">${BIJTO.stars(r.stars)}</span>
-              <p style="margin:8px 0 0">${r.text}</p>
-            </div>`).join("")}
+        <div id="pfReviews" style="display:grid;gap:14px"><p style="color:var(--muted)">Reviews load ho rahe hain…</p></div>
         </div>
       </div>`;
     $("#pf-card-render").innerHTML = `
@@ -401,11 +458,47 @@
         <div><b>${t.response}</b><small>Responds in</small></div>
       </div>
       <div class="pf-price-row"><div><small>Starting fee</small><b>₹${t.fee}/hour</b></div><span class="badge badge-free">Demo FREE</span></div>
-      <form data-demo data-success="Demo request sent! ${t.name.split(" ")[0]} will contact you soon." id="contact">
-        <div class="field"><label>Your Name <i>*</i></label><input required placeholder="e.g. Aman Gupta"></div>
-        <div class="field" style="margin-top:12px"><label>Mobile Number <i>*</i></label><input required type="tel" pattern="[0-9+ ]{10,15}" placeholder="+91 98XXXXXX21"></div>
+      <form id="demoBookingForm">
+        <div class="field"><label>Your Name <i>*</i></label><input required name="sname" placeholder="e.g. Aman Gupta"></div>
+        <div class="field" style="margin-top:12px"><label>Mobile Number <i>*</i></label><input required name="sphone" type="tel" pattern="[0-9+ ]{10,15}" placeholder="+91 98XXXXXX21"></div>
+        <div class="field" style="margin-top:12px"><label>Preferred Date <i>*</i></label><input required name="date" type="date"></div>
+        <div class="field" style="margin-top:12px"><label>Preferred Time</label><input name="time" type="time"></div>
         <button class="btn btn-primary btn-block" style="margin-top:16px" type="submit">Book FREE Demo Class</button>
         <p class="form-note">Demo class is 100% free. No card details needed.</p>
       </form>`;
+    /* --- real demo booking (student login required) --- */
+    const bkForm = $("#demoBookingForm");
+    if (bkForm) {
+      const dIn = $('input[name="date"]', bkForm);
+      if (dIn) dIn.min = new Date().toISOString().slice(0, 10);
+      bkForm.addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!window.BIJTO_ME) { BIJTO.toast("Demo book karne ke liye pehle student login karein."); setTimeout(() => location.href = "login.html", 900); return; }
+        if (window.BIJTO_ME.role !== "student") { BIJTO.toast("Demo sirf student account se book hota hai."); return; }
+        const fd = formData(bkForm);
+        try {
+          const d = await apiPost("/api/bookings", { teacher_slug: t.id, teacher_id: t.user_id, date: fd.date, time: fd.time, subject: t.subjects[0], note: "Free demo class - " + (fd.sname || "") });
+          BIJTO.toast(d.message);
+          setTimeout(() => location.href = "student-dashboard.html", 900);
+        } catch (err) { BIJTO.toast(err.message); }
+      });
+    }
+    /* --- real reviews from database --- */
+    (async () => {
+      const box = $("#pfReviews");
+      if (!box) return;
+      let revs = t.real_reviews || [];
+      if (!revs.length) {
+        try {
+          const r = await fetch("/api/tutors/" + encodeURIComponent(t.id));
+          if (r.ok) revs = (await r.json()).tutor.real_reviews || [];
+        } catch (e) { /* static mode */ }
+      }
+      if (revs.length) {
+        box.innerHTML = revs.map(r => `<div class="rev"><div class="rev-head"><div><b>${escHtml(r.student_name || "Student")}</b><small>${escHtml(r.created_at || "")}</small></div></div><span class="stars">${BIJTO.stars(r.rating)}</span><p style="margin:8px 0 0">${escHtml(r.text || "")}</p></div>`).join("");
+      } else {
+        box.innerHTML = `<p style="color:var(--muted)">Is tutor ke liye abhi koi review nahi hai. Pehle reviews demo ke liye neeche dikhaye gaye hain.</p>` + BIJTO.testimonials.slice(0, 2).map(r => `<div class="rev"><div class="rev-head"><img src="${r.img}" alt="${escHtml(r.name)}"><div><b>${escHtml(r.name)}</b><small>${escHtml(r.role)}, ${escHtml(r.city)}</small></div></div><span class="stars">${BIJTO.stars(r.stars)}</span><p style="margin:8px 0 0">${escHtml(r.text)}</p></div>`).join("");
+      }
+    })();
   }
 })();

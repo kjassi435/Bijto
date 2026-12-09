@@ -219,13 +219,13 @@
         </div>
       </div>
       <div class="form-card">
-        <h2>Post your learning requirement</h2>
-        <p style="color:var(--muted);margin:8px 0 24px">Tell us the subject, class and budget — matched tutors will start contacting you within hours.</p>
-        <form data-demo data-success="Requirement posted! Verified tutors near you will start contacting you shortly.">
+        <h2>Create your free student account</h2>
+        <p style="color:var(--muted);margin:8px 0 24px">Account banega aur aapki requirement bhi post ho jayegi — matched tutors aapko dashboard me dikhenge.</p>
+        <form id="studentRegisterForm">
           <div class="form-grid">
             <div class="field">
               <label>I am a <i>*</i></label>
-              <select required>
+              <select name="who" required>
                 <option value="" selected disabled>Select one</option>
                 <option>Parent</option>
                 <option>Student</option>
@@ -234,19 +234,23 @@
             </div>
             <div class="field">
               <label>Your Name <i>*</i></label>
-              <input required type="text" placeholder="e.g. Sunita Verma">
+              <input required name="name" type="text" placeholder="e.g. Sunita Verma">
             </div>
             <div class="field">
               <label>Email <i>*</i></label>
-              <input required type="email" placeholder="you@example.com">
+              <input required name="email" type="email" placeholder="you@example.com" autocomplete="email">
             </div>
             <div class="field">
               <label>Mobile Number <i>*</i></label>
-              <input required type="tel" pattern="[0-9+ ]{10,15}" placeholder="+91 98XXXXXX21">
+              <input required name="phone" type="tel" pattern="[0-9+ ]{10,15}" placeholder="+91 98XXXXXX21">
+            </div>
+            <div class="field">
+              <label>Create Password <i>*</i></label>
+              <input required name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Kam se kam 6 characters">
             </div>
             <div class="field">
               <label>City <i>*</i></label>
-              <select required>
+              <select name="city" required>
                 <option value="" selected disabled>Select your city</option>
                 <option>Delhi</option>
                 <option>Mumbai</option>
@@ -264,7 +268,7 @@
             </div>
             <div class="field">
               <label>Preferred Mode</label>
-              <select>
+              <select name="mode">
                 <option selected>Any</option>
                 <option>Home Tuition</option>
                 <option>Online</option>
@@ -273,11 +277,11 @@
             </div>
             <div class="field full">
               <label>What do you want to learn? <i>*</i></label>
-              <input required type="text" placeholder="e.g. Class 10 Maths, Spoken English, Guitar...">
+              <input required name="what" type="text" placeholder="e.g. Class 10 Maths, Spoken English, Guitar...">
             </div>
             <div class="field">
               <label>Budget per hour</label>
-              <select>
+              <select name="budget">
                 <option selected>Not sure</option>
                 <option>Under ₹400</option>
                 <option>₹400-600</option>
@@ -287,7 +291,11 @@
             </div>
             <div class="field full">
               <label>Anything else? (timings, board, goals...)</label>
-              <textarea placeholder="e.g. Need Maths + Science for CBSE Class 10, evenings after 6 pm, tutor near Rohini Sector 7..."></textarea>
+              <textarea name="notes" placeholder="e.g. Need Maths + Science for CBSE Class 10, evenings after 6 pm, tutor near Rohini Sector 7..."></textarea>
+            </div>
+            <div class="field">
+              <label>Preferred Date &amp; Time (demo ke liye)</label>
+              <input name="pref_when" type="datetime-local">
             </div>
           </div>
           <button class="btn btn-primary btn-block" style="margin-top:22px" type="submit">Get Matched with Tutors — FREE</button>
@@ -383,8 +391,8 @@
       <div class="f-brand">
         <a href="index.html"><img src="images/logo.svg" alt="BIJTO logo"></a>
         <p>India's trusted learning marketplace — connecting students with verified tutors, trainers and institutes for 500+ skills, online and at home.</p>
-        <form class="nl-form" style="display:flex;gap:8px;margin-bottom:18px">
-          <input type="email" placeholder="Your email for tips" style="flex:1;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:11px 14px;font:500 .88rem Inter,sans-serif;outline:0">
+        <form class="nl-form">
+          <input type="email" placeholder="Your email for tips" aria-label="Email address for tutoring tips">
           <button class="btn btn-primary btn-sm" type="submit">Join</button>
         </form>
         <div class="f-social">

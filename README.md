@@ -50,4 +50,35 @@ TECH
 ----
 - css/style.css — single design system (red & white theme)
 - js/main.js — nav, drawer, carousels, counters, filters, renderers, toasts
-- No frameworks, no dependencies, loads fast on mobile.
+- No frameworks on the frontend, loads fast on mobile.
+
+BACKEND + PANELS (NEW)
+-----------------------
+Run the real app (website + database + panels) with ONE command:
+    python3 server.py
+    -> open http://127.0.0.1:8000
+(server.py = Python stdlib only + SQLite file bijto.db, auto-created.
+No pip installs needed. Delete bijto.db to reset all data.)
+
+Demo accounts (change passwords after first login!):
+- Admin:    admin@bijto.com          / Admin@12345     -> admin.html
+- Student:  student@bijto.com        / Student@123     -> student-dashboard.html
+- Teachers: priya-sharma@bijto.local / Teacher@123     -> teacher-dashboard.html
+            (all 18 sample tutors from js/data.js are seeded this way)
+
+Working features: real signup/login (hashed passwords, session cookie),
+student panel (post requirements, bookings, reschedule/cancel, chat,
+reviews, notifications), teacher panel (profile edit, free leads —
+accept/pass, bookings calendar, chat, reviews), admin panel (approve/
+reject teachers, enable/disable users, all leads/bookings/reviews,
+delete reviews, contact messages), in-app chat per booking, class
+booking with date/time, reviews after completed class only.
+Call / WhatsApp buttons are 100% free deep links (tel: and wa.me) —
+no SMS/WhatsApp API is used. Payment is intentionally NOT implemented
+yet (keep it free/launch mode). Email notifications are ON only if you
+set BIJTO_SMTP_HOST / BIJTO_SMTP_PORT / BIJTO_SMTP_USER / BIJTO_SMTP_PASS
+(free Gmail SMTP with an app password also works); otherwise
+notifications appear inside the dashboards only.
+NOTE: python3 -m http.server serves files only (old demo mode) — use
+server.py for the working panels/database. On file:// the site falls
+back to the static demo data in js/data.js.

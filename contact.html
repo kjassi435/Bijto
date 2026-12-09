@@ -233,13 +233,13 @@
       <div class="form-card reveal">
         <h2>Send us a message</h2>
         <p style="color:var(--muted);font-size:.95rem;margin:8px 0 22px">Tell us what you need — we usually reply the same working day.</p>
-        <form data-demo data-success="Message sent! Our team will reply within 24 hours.">
+        <form id="contactForm">
           <div class="form-grid">
-            <div class="field"><label for="cf-name">Full Name <i>*</i></label><input id="cf-name" required placeholder="e.g. Aman Gupta"></div>
-            <div class="field"><label for="cf-email">Email <i>*</i></label><input id="cf-email" type="email" required placeholder="you@example.com"></div>
-            <div class="field"><label for="cf-mobile">Mobile</label><input id="cf-mobile" type="tel" placeholder="+91 98XXXXXX21"></div>
+            <div class="field"><label for="cf-name">Full Name <i>*</i></label><input id="cf-name" name="name" required placeholder="e.g. Aman Gupta"></div>
+            <div class="field"><label for="cf-email">Email <i>*</i></label><input id="cf-email" name="email" type="email" required placeholder="you@example.com"></div>
+            <div class="field"><label for="cf-mobile">Mobile</label><input id="cf-mobile" name="phone" type="tel" placeholder="+91 98XXXXXX21"></div>
             <div class="field"><label for="cf-role">I am a <i>*</i></label>
-              <select id="cf-role" required>
+              <select id="cf-role" name="who" required>
                 <option value="" selected disabled>Select one</option>
                 <option>Student</option>
                 <option>Parent</option>
@@ -248,7 +248,7 @@
                 <option>Other</option>
               </select>
             </div>
-            <div class="field full"><label for="cf-msg">Your message <i>*</i></label><textarea id="cf-msg" required placeholder="How can we help? Tutor search, leads, billing, anything."></textarea></div>
+            <div class="field full"><label for="cf-msg">Your message <i>*</i></label><textarea id="cf-msg" name="message" required placeholder="How can we help? Tutor search, leads, billing, anything."></textarea></div>
           </div>
           <button class="btn btn-primary btn-block" type="submit" style="margin-top:20px">Send Message</button>
           <p class="form-note">We never share your details. Typical reply time: under 24 hours.</p>
@@ -332,8 +332,8 @@
       <div class="f-brand">
         <a href="index.html"><img src="images/logo.svg" alt="BIJTO logo"></a>
         <p>India's trusted learning marketplace — connecting students with verified tutors, trainers and institutes for 500+ skills, online and at home.</p>
-        <form class="nl-form" style="display:flex;gap:8px;margin-bottom:18px">
-          <input type="email" placeholder="Your email for tips" style="flex:1;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:11px 14px;font:500 .88rem Inter,sans-serif;outline:0">
+        <form class="nl-form">
+          <input type="email" placeholder="Your email for tips" aria-label="Email address for tutoring tips">
           <button class="btn btn-primary btn-sm" type="submit">Join</button>
         </form>
         <div class="f-social">

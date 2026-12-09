@@ -209,15 +209,15 @@
       <div class="form-card">
         <h2>Welcome back</h2>
         <p style="color:var(--muted);margin:8px 0 24px">Login to your BIJTO account to continue learning.</p>
-        <form data-demo data-success="Welcome back! You are logged in to your BIJTO account.">
+        <form id="loginForm">
           <div class="form-grid">
             <div class="field full">
               <label>Email <i>*</i></label>
-              <input required type="email" placeholder="you@example.com">
+              <input required name="email" type="email" placeholder="you@example.com" autocomplete="email">
             </div>
             <div class="field full">
               <label>Password <i>*</i></label>
-              <input required type="password" placeholder="Enter your password">
+              <input required name="password" type="password" placeholder="Enter your password" autocomplete="current-password">
             </div>
           </div>
           <button class="btn btn-primary btn-block" style="margin-top:22px" type="submit">Login</button>
@@ -227,6 +227,7 @@
             <a class="btn btn-outline btn-block" href="find-tutors.html">Browse Tutors</a>
           </div>
           <p class="form-note">New to BIJTO? <a href="register.html">Sign up as student</a> · <a href="become-a-tutor.html">Join as tutor</a></p>
+          <p class="form-note" style="margin-top:8px">Demo accounts: student@bijto.com / Student@123 · admin@bijto.com / Admin@12345</p>
         </form>
       </div>
       <div class="auth-side">
@@ -289,8 +290,8 @@
       <div class="f-brand">
         <a href="index.html"><img src="images/logo.svg" alt="BIJTO logo"></a>
         <p>India's trusted learning marketplace — connecting students with verified tutors, trainers and institutes for 500+ skills, online and at home.</p>
-        <form class="nl-form" style="display:flex;gap:8px;margin-bottom:18px">
-          <input type="email" placeholder="Your email for tips" style="flex:1;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:11px 14px;font:500 .88rem Inter,sans-serif;outline:0">
+        <form class="nl-form">
+          <input type="email" placeholder="Your email for tips" aria-label="Email address for tutoring tips">
           <button class="btn btn-primary btn-sm" type="submit">Join</button>
         </form>
         <div class="f-social">
