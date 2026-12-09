@@ -64,8 +64,8 @@
   </div>
 
   <div class="dash-card">
-    <h2>Nayi Student Leads — Accept karein, Free hai (Launch Offer)</h2>
-    <p class="small-note" style="margin-bottom:12px">Ye students ki posted requirements hain. Accept karne par booking + chat ban jayegi, student ko notification jayegi. Pasand na aaye to Pass karein — koi charge nahi. Payment system abhi nahi hai, sab free chal raha hai.</p>
+    <h2>Nayi Student Enquiries — Accept karein (Subscription me Unlimited)</h2>
+    <p class="small-note" style="margin-bottom:12px">Ye students ki posted requirements hain. Accept karne par booking + chat ban jayegi, student ko notification jayegi. Pasand na aaye to Pass karein — koi per-lead charge nahi. Abhi launch me subscription free hai, isliye koi payment nahi chal raha.</p>
     <div id="leadList"><p class="small-note">Load ho raha hai…</p></div>
   </div>
 
@@ -181,7 +181,7 @@ async function loadAll(){
       <form data-accept="${r.id}" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">
         <input type="date" name="date" value="${esc(pre[0]||"")}" style="border:1px solid var(--line-2);border-radius:8px;padding:9px">
         <input type="time" name="time" value="${esc((pre[1]||"").slice(0,5))}" style="border:1px solid var(--line-2);border-radius:8px;padding:9px">
-        <button class="btn btn-primary btn-sm" type="submit">Lead Accept karein (FREE)</button>
+        <button class="btn btn-primary btn-sm" type="submit">Enquiry Accept karein</button>
         <button class="btn btn-outline btn-sm" type="button" data-pass="${r.id}">Pass karein</button>
       </form>
     </div>`;}).join(""):`<p class="small-note">Abhi koi nayi lead nahi hai. Student requirement post karega to yahan dikhegi.</p>`;

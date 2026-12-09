@@ -265,7 +265,7 @@ BIJTO.testimonials = [
   { img: "images/student-f2.jpg", name: "Pooja Nair", role: "Guitar Student", city: "Faridabad", stars: 5,
     text: "Started guitar at 28 — was nervous! My tutor was so patient. I played my first full song in 3 weeks and now my whole family does weekend jam sessions. Best decision ever." },
   { img: "images/tutor-m3.jpg", name: "Arjun Mehta", role: "Guitar Tutor on BIJTO", city: "Gurugram", stars: 5,
-    text: "As a tutor, BIJTO's per-lead model is perfect — no commission on my fee, ever. During launch I got every lead free. I filled my weekend slots within a month with genuine students nearby." }
+    text: "As a tutor, BIJTO's simple ₹99/month subscription model is perfect — no per-lead charges, no commission on my fee, ever. During launch the subscription is free. I filled my weekend slots within a month with genuine students nearby." }
 ];
 
 /* ---------- Helpers ---------- */

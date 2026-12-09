@@ -42,9 +42,10 @@ HOW THE SITE WORKS
   (Organization, WebSite, FAQPage), robots.txt and sitemap.xml included.
 - Images: photos are in images/ (AI-generated tutor portraits + licensed-style
   stock scenes, optimized for web). Replace with real team/tutor photos anytime.
-- The launch-offer pricing (per-lead model: students free, tutors pay
-  ₹29-₹79 per accepted lead after launch, 0% commission) is built into the
-  homepage, pricing page, become-a-tutor page and policy pages.
+- The launch-offer pricing (students free; tutors pay a simple ₹99/month
+  subscription after launch — free during launch, no per-lead charges,
+  0% commission) is built into the homepage, pricing page,
+  become-a-tutor page and policy pages.
 
 TECH
 ----

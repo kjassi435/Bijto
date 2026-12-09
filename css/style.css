@@ -121,7 +121,7 @@ p { margin: 0 0 1em; }
 .header.scrolled { box-shadow: var(--shadow-md); }
 .header-in { display: flex; align-items: center; gap: 22px; min-height: 72px; }
 .brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
-.brand img { width: 44px; height: 44px; }
+.brand img { width: auto; height: 44px; }
 .brand-txt { font: 800 1.45rem/1 var(--font-head); color: var(--red-600); letter-spacing: .02em; }
 .brand-txt small { display: block; font: 600 .56rem/1.4 var(--font-body); color: var(--muted); letter-spacing: .24em; }
 

@@ -778,7 +778,7 @@ class Handler(SimpleHTTPRequestHandler):
                 "SELECT user_id FROM teacher_profiles WHERE status='approved'").fetchall()
             for t in tids:
                 notify(conn, t["user_id"], "lead", "Nayi student requirement mili",
-                       f"{what} — {body.get('city') or u.get('city','')}. Teacher panel me lead accept karein.")
+                       f"{what} — {body.get('city') or u.get('city','')}. Teacher panel me enquiry accept karein.")
             conn.commit()
             return self.send_json({"ok": True, "id": cur.lastrowid, "message": "Requirement posted!"})
         return cur.lastrowid
@@ -833,7 +833,7 @@ class Handler(SimpleHTTPRequestHandler):
                 """INSERT INTO bookings(student_id,teacher_id,requirement_id,subject,booking_date,booking_time,mode,note,status)
                    VALUES(?,?,?,?,?,?,?,?, 'accepted')""",
                 (req["student_id"], u["id"], req["id"], req["what"], date, time, req["mode"] or "",
-                 req["notes"] or "Lead accepted by tutor (free during launch)"))
+                 req["notes"] or "Enquiry accepted by tutor under subscription (free during launch)"))
             conn.execute("UPDATE requirements SET status='matched' WHERE id=?", (req_id,))
             notify(conn, req["student_id"], "booking", "Tutor ne aapki requirement accept ki",
                    f"{u['name']} ne '{req['what']}' ki lead accept ki hai. Date: {date} {time}. Student dashboard me chat karein.")
