@@ -13,7 +13,7 @@ export default function Footer() {
   <div className="footer-main">
     <div className="container f-grid">
       <div className="f-brand">
-        <a href="/"><img src="images/logo.svg" alt="BIJTO logo" /></a>
+        <a href="/"><img src="images/logo.jpg" alt="BIJTO logo" /></a>
         <p>BIJTO Pvt. Ltd. – Connecting Teachers with Students. An education and learning service platform connecting students with qualified teachers and professional trainers, at their doorstep.</p>
         <form className="nl-form">
           <input type="email" placeholder="Your email for tips" aria-label="Email address for tutoring tips" />

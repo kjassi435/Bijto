@@ -92,7 +92,7 @@ export default function HomePage() {
     </div>
     <div className="cat-grid">
       <a className="cat-tile reveal" href="/category-detail?cat=academic">
-        <img src="images/cat-academic.jpg" alt="School students studying together in a classroom" loading="lazy" />
+        <img src="images/academic-tuition.jpg" alt="School student learning at her desk in a classroom" loading="lazy" />
         <div className="ct-body">
           <h3>Academic Tuition <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></h3>
           <p>Class 1-12 &amp; college, all boards</p>
@@ -244,7 +244,7 @@ export default function HomePage() {
         <div className="step-num">2</div>
         <h3>Get matched with verified tutors</h3>
         <p>Receive responses from background-verified teachers near you. Compare qualifications, experience, fee and genuine student reviews.</p>
-        <div className="step-img"><img src="images/cat-classroom.jpg" alt="Teacher explaining a concept to students" loading="lazy" /></div>
+        <div className="step-img"><img src="images/step-matched.jpg" alt="Students learning in a classroom" loading="lazy" /></div>
       </div>
       <div className="step reveal" data-d="2">
         <div className="step-num">3</div>

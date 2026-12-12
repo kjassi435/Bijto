@@ -37,7 +37,7 @@ export default function HowItWorksPage() {
         <div className="step-num">2</div>
         <h3>Compare verified tutors</h3>
         <p>Every tutor is ID &amp; qualification verified. Compare experience, fee, mode and genuine student reviews side by side. Tutors respond within hours.</p>
-        <div className="step-img"><img src="images/cat-classroom.jpg" alt="Teacher explaining concepts to students in class" loading="lazy" /></div>
+        <div className="step-img"><img src="images/step-matched.jpg" alt="Students learning in a classroom" loading="lazy" /></div>
       </div>
       <div className="step reveal" data-d="2">
         <div className="step-num">3</div>

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="BIJTO logo">
-  <ellipse cx="120" cy="90" rx="112" ry="82" fill="#FF0B0B"/>
-  <ellipse cx="120" cy="90" rx="97" ry="67" fill="none" stroke="#ffffff" stroke-width="5"/>
-  <path d="M36 94 C70 36 150 18 204 50 C160 30 94 46 56 84 C48 92 40 97 36 94 Z" fill="#ffffff"/>
-  <path d="M204 86 C170 144 90 162 36 132 C80 150 146 134 184 98 C192 90 200 83 204 86 Z" fill="#ffffff"/>
-  <text x="120" y="110" text-anchor="middle" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="54" font-weight="900" font-style="italic" fill="#ffffff" letter-spacing="1">BIJTO</text>
-</svg>

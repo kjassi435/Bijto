@@ -10,7 +10,7 @@ export default function AdminClient() {
   return (
     <>
 <div className="dash-top"><div className="container dash-top-in">
-  <a className="brand" href="/"><img src="images/logo.svg" alt="BIJTO logo" width="40" height="40" /><span className="brand-txt">BIJTO<small>ADMIN PANEL</small></span></a>
+  <a className="brand" href="/"><img src="images/logo.jpg" alt="BIJTO logo" width="57" height="52" /></a>
   <nav>
     <a className="btn btn-outline btn-sm" href="/">Home</a>
     <span id="meChip" style={{fontWeight: "700", fontSize: ".9rem"}}></span>

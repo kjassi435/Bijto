@@ -32,7 +32,7 @@ export default function CategoriesPage() {
 
       
       <article className="cat-tile reveal">
-        <a href="/category-detail?cat=academic"><img src="images/cat-academic.jpg" alt="School students studying together in a classroom" loading="lazy" /></a>
+        <a href="/category-detail?cat=academic"><img src="images/academic-tuition.jpg" alt="School student learning at her desk in a classroom" loading="lazy" /></a>
         <div className="ct-body">
           <h3><a href="/category-detail?cat=academic" style={{color: "inherit"}}>Academic Tuition</a> <a href="/category-detail?cat=academic" aria-label="View all Academic Tuition tutors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></h3>
           <p>Class 1 to 12 &amp; college — CBSE, ICSE, IB &amp; state boards, home or online.</p>

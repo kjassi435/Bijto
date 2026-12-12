@@ -19,8 +19,7 @@ export default function Header() {
 <header className="header">
   <div className="container header-in">
     <a className="brand" href="/" aria-label="BIJTO \u2014 home">
-      <img src="images/logo.svg" alt="BIJTO logo" width="44" height="44" />
-      <span className="brand-txt">BIJTO<small>PVT LTD</small></span>
+      <img src="images/logo.jpg" alt="BIJTO logo" width="57" height="52" />
     </a>
 
     <nav className="nav" aria-label="Primary navigation">

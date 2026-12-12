@@ -135,7 +135,7 @@ export default function RegisterPage() {
         <div className="step-num">2</div>
         <h3>Verified tutors contact you</h3>
         <p>Matched teachers reach out with their fee, timings and experience — compare them side by side, at zero cost.</p>
-        <div className="step-img"><img src="images/cat-classroom.jpg" alt="Teacher explaining a concept to students in a classroom" loading="lazy" /></div>
+        <div className="step-img"><img src="images/step-matched.jpg" alt="Students learning in a classroom" loading="lazy" /></div>
       </div>
       <div className="step reveal" data-d="2">
         <div className="step-num">3</div>

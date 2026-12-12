@@ -152,7 +152,7 @@ export default function AboutPage() {
     </div>
     <div className="team-grid">
       <div className="team reveal">
-        <img src="images/tutor-m2.jpg" alt="Vikram Sinha \u2014 Founder and CEO of BIJTO" loading="lazy" />
+        <img src="images/founder.jpg" alt="Vikram Sinha \u2014 Founder and CEO of BIJTO" loading="lazy" />
         <b>Vikram Sinha</b>
         <small>Founder &amp; CEO</small>
         <p>A maths teacher for 9 years before turning edtech founder, Vikram leads BIJTO's mission to make quality teaching findable in every Indian city.</p>

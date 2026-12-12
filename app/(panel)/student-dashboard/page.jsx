@@ -10,7 +10,7 @@ export default function StudentDashboardClient() {
   return (
     <>
 <div className="dash-top"><div className="container dash-top-in">
-  <a className="brand" href="/"><img src="images/logo.svg" alt="BIJTO logo" width="40" height="40" /><span className="brand-txt">BIJTO<small>STUDENT PANEL</small></span></a>
+  <a className="brand" href="/"><img src="images/logo.jpg" alt="BIJTO logo" width="57" height="52" /></a>
   <nav>
     <a className="btn btn-outline btn-sm" href="/find-tutors">Find Tutors</a>
     <a className="btn btn-outline btn-sm" href="/">Home</a>

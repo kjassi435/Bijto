@@ -7,8 +7,8 @@ export const metadata = {
   description: "Find verified home tutors at your doorstep across Delhi NCR. Free demo class for students. Simple ₹99/month subscription for tutors.",
   icons: {
     icon: [
-      { url: "/images/favicon.svg", type: "image/svg+xml" },
       { url: "/images/favicon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/images/favicon.png", sizes: "512x512", type: "image/png" },
     ],
     apple: "/images/apple-touch-icon.png",
   },
