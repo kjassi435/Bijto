@@ -1,2 +1,0 @@
-# server.py Python standard library hi use karta hai — koi external
-# dependency nahi hai. Ye file sirf Render build step ke liye hai.

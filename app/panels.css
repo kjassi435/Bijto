@@ -1,0 +1,75 @@
+/* ---- admin.html ---- */
+.dash-top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.dash-top-in{display:flex;align-items:center;gap:16px;padding:14px 0;flex-wrap:wrap}
+.dash-top nav{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dash-sec{padding:34px 0}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat-card b{font:800 1.8rem/1 var(--font-head);color:var(--red-600);display:block}
+.stat-card span{font-size:.85rem;color:var(--muted)}
+.dash-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:22px}
+.dash-card h2{font-size:1.2rem;margin-bottom:14px}
+.row-item{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--bg-soft)}
+.row-item .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.badge-s{font:700 .72rem/1 var(--font-head);padding:5px 10px;border-radius:999px;background:#EEF2F7;color:#445}
+.badge-s.accepted,.badge-s.completed,.badge-s.approved,.badge-s.matched,.badge-s.active{background:#E6F7EE;color:#0E7A45}
+.badge-s.pending,.badge-s.open{background:#FFF3D6;color:#8A6D00}
+.badge-s.rejected,.badge-s.cancelled,.badge-s.disabled{background:#FDE4E7;color:#B42334}
+.small-note{font-size:.82rem;color:var(--muted)}
+@media(max-width:900px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.stat-row{grid-template-columns:1fr}.dash-card{padding:18px}}
+
+/* ---- student-dashboard.html ---- */
+.dash-top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.dash-top-in{display:flex;align-items:center;gap:16px;padding:14px 0;flex-wrap:wrap}
+.dash-top nav{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dash-sec{padding:34px 0}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat-card b{font:800 1.8rem/1 var(--font-head);color:var(--red-600);display:block}
+.stat-card span{font-size:.85rem;color:var(--muted)}
+.dash-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:22px}
+.dash-card h2{font-size:1.2rem;margin-bottom:14px}
+.row-item{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--bg-soft)}
+.row-item .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.badge-s{font:700 .72rem/1 var(--font-head);padding:5px 10px;border-radius:999px;background:#EEF2F7;color:#445}
+.badge-s.accepted,.badge-s.completed,.badge-s.approved,.badge-s.matched{background:#E6F7EE;color:#0E7A45}
+.badge-s.pending,.badge-s.open{background:#FFF3D6;color:#8A6D00}
+.badge-s.rejected,.badge-s.cancelled{background:#FDE4E7;color:#B42334}
+.badge-s.rejected2{background:#FDE4E7;color:#B42334}
+.chat-box{border:1px solid var(--line);border-radius:12px;padding:14px;max-height:320px;overflow-y:auto;background:#fff;display:grid;gap:8px}
+.chat-msg{max-width:78%;padding:10px 14px;border-radius:14px;font-size:.92rem}
+.chat-msg.mine{margin-left:auto;background:var(--red-50);border:1px solid var(--red-100)}
+.chat-msg.theirs{margin-right:auto;background:var(--bg-soft);border:1px solid var(--line)}
+.chat-msg small{display:block;font-size:.7rem;color:var(--muted);margin-top:4px}
+.small-note{font-size:.82rem;color:var(--muted)}
+@media(max-width:720px){.stat-row{grid-template-columns:1fr}.dash-card{padding:18px}}
+
+/* ---- teacher-dashboard.html ---- */
+.dash-top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.dash-top-in{display:flex;align-items:center;gap:16px;padding:14px 0;flex-wrap:wrap}
+.dash-top nav{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dash-sec{padding:34px 0}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat-card b{font:800 1.8rem/1 var(--font-head);color:var(--red-600);display:block}
+.stat-card span{font-size:.85rem;color:var(--muted)}
+.dash-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:22px}
+.dash-card h2{font-size:1.2rem;margin-bottom:14px}
+.row-item{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--bg-soft)}
+.row-item .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.badge-s{font:700 .72rem/1 var(--font-head);padding:5px 10px;border-radius:999px;background:#EEF2F7;color:#445}
+.badge-s.accepted,.badge-s.completed,.badge-s.approved{background:#E6F7EE;color:#0E7A45}
+.badge-s.pending,.badge-s.open{background:#FFF3D6;color:#8A6D00}
+.badge-s.rejected,.badge-s.cancelled{background:#FDE4E7;color:#B42334}
+.alert-box{border-radius:12px;padding:14px 18px;font-size:.92rem;margin-bottom:18px}
+.alert-box.wait{background:#FFF3D6;border:1px solid #E8C86A;color:#6B5300}
+.alert-box.live{background:#E6F7EE;border:1px solid #7CC79B;color:#0E5A35}
+.chat-box{border:1px solid var(--line);border-radius:12px;padding:14px;max-height:320px;overflow-y:auto;background:#fff;display:grid;gap:8px}
+.chat-msg{max-width:78%;padding:10px 14px;border-radius:14px;font-size:.92rem}
+.chat-msg.mine{margin-left:auto;background:var(--red-50);border:1px solid var(--red-100)}
+.chat-msg.theirs{margin-right:auto;background:var(--bg-soft);border:1px solid var(--line)}
+.chat-msg small{display:block;font-size:.7rem;color:var(--muted);margin-top:4px}
+.small-note{font-size:.82rem;color:var(--muted)}
+@media(max-width:900px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.stat-row{grid-template-columns:1fr}.dash-card{padding:18px}}

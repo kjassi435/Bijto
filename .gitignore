@@ -1,6 +1,7 @@
+node_modules/
+.next/
+data/
 bijto.db
 bijto.db-journal
-bijto.db-wal
-bijto.db-shm
 __pycache__/
 *.pyc
