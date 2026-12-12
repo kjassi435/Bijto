@@ -3,6 +3,24 @@ export const metadata = {
   description: "Create a free tutor profile on BIJTO and reach 86,000+ students. Subscription is free during launch, then just \u20b999/month with unlimited enquiries. No per-lead charges, 0% commission \u2014 keep 100% of your tuition fee.",
 };
 
+const SUBJECTS = [
+  "Mathematics", "Physics", "Chemistry", "Biology", "Science", "English", "Hindi",
+  "Sanskrit", "Social Science", "Computer Science", "Accountancy", "Economics",
+  "Business Studies", "French", "Spanish", "German", "Japanese",
+  "Python", "Java", "Web Development", "Data Science", "Digital Marketing", "MS Excel",
+  "Guitar", "Keyboard / Piano", "Vocal Singing", "Tabla", "Violin", "Harmonium",
+  "Bharatanatyam", "Kathak", "Hip-Hop Dance", "Bollywood Dance", "Zumba",
+  "Drawing", "Painting", "Yoga", "Cooking", "Chess", "Public Speaking",
+  "Cricket", "Badminton", "Football", "Swimming", "Karate / Martial Arts", "Fitness Training",
+];
+
+const CLASSES = [
+  "Nursery-KG", "Class 1-5", "Class 6-8", "Class 9-10", "Class 11-12",
+  "College / Graduation", "Competitive Exams (JEE, NEET, UPSC...)", "Hobby & Skill Classes",
+];
+
+const BOARDS = ["CBSE", "ICSE", "UP Board", "UK Board (Uttarakhand)", "IB", "IGCSE", "Other State Board"];
+
 export default function BecomeATutorPage() {
   return (
     <main>
@@ -233,8 +251,28 @@ export default function BecomeATutorPage() {
             <input name="locality" type="text" placeholder="e.g. Rohini, Sector 7" />
           </div>
           <div className="field full">
-            <label>Subjects you teach (comma se alag karein)</label>
-            <input name="subjects" type="text" placeholder="e.g. Mathematics, Class 9-10, CBSE" />
+            <label>Subjects you teach <i>*</i> <small style={{fontWeight: 400, color: "var(--muted)"}}>(ek se zyada chun sakte hain)</small></label>
+            <div className="check-group" id="subjectsGroup">
+              {SUBJECTS.map(s => (
+                <label className="check-chip" key={s}><input type="checkbox" name="subjects" value={s} /><span>{s}</span></label>
+              ))}
+            </div>
+          </div>
+          <div className="field full">
+            <label>Classes you teach <small style={{fontWeight: 400, color: "var(--muted)"}}>(multiple select)</small></label>
+            <div className="check-group" id="classesGroup">
+              {CLASSES.map(s => (
+                <label className="check-chip" key={s}><input type="checkbox" name="classes" value={s} /><span>{s}</span></label>
+              ))}
+            </div>
+          </div>
+          <div className="field full">
+            <label>Boards <small style={{fontWeight: 400, color: "var(--muted)"}}>(multiple select)</small></label>
+            <div className="check-group" id="boardsGroup">
+              {BOARDS.map(s => (
+                <label className="check-chip" key={s}><input type="checkbox" name="boards" value={s} /><span>{s}</span></label>
+              ))}
+            </div>
           </div>
         </div>
         <button className="btn btn-primary btn-lg btn-block" style={{marginTop: "22px"}} type="submit">Create FREE Tutor Profile</button>

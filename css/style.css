@@ -798,3 +798,15 @@ body.drawer-open { overflow: hidden; }
 @media print {
   .topbar, .header, .footer, .to-top, .toast, .car-btn, .hero-chips { display: none !important; }
 }
+
+/* ---------- multi-select checkbox chips (tutor form) ---------- */
+.check-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.check-chip {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;
+  border: 1px solid var(--line-2); background: #fff; border-radius: 999px; padding: 8px 14px;
+  font: 600 .84rem/1 var(--font-body); color: var(--body); transition: .2s;
+}
+.check-chip:hover { border-color: var(--red-200); }
+.check-chip input { accent-color: var(--red); width: 14px; height: 14px; margin: 0; }
+.check-chip:has(input:checked) { background: var(--red-50); border-color: var(--red); color: var(--red-600); }
+.field.err .check-group { outline: 2px solid #F3B4BC; outline-offset: 4px; border-radius: 14px; }
