@@ -1,7 +1,10 @@
 node_modules/
 .next/
+.vercel/
 data/
 bijto.db
 bijto.db-journal
 __pycache__/
 *.pyc
+.vercel
+.env*
