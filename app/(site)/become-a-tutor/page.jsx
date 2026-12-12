@@ -1,25 +1,11 @@
+import { SUBJECT_OPTIONS as SUBJECTS, CLASS_OPTIONS as CLASSES, BOARD_OPTIONS as BOARDS } from "@/lib/site-data.js";
+
 export const metadata = {
   title: "Join as a Tutor \u2014 Free Profile, \u20b999/Month Subscription, 0% Commission | BIJTO",
   description: "Create a free tutor profile on BIJTO and reach 86,000+ students. Subscription is free during launch, then just \u20b999/month with unlimited enquiries. No per-lead charges, 0% commission \u2014 keep 100% of your tuition fee.",
 };
 
-const SUBJECTS = [
-  "Mathematics", "Physics", "Chemistry", "Biology", "Science", "English", "Hindi",
-  "Sanskrit", "Social Science", "Computer Science", "Accountancy", "Economics",
-  "Business Studies", "French", "Spanish", "German", "Japanese",
-  "Python", "Java", "Web Development", "Data Science", "Digital Marketing", "MS Excel",
-  "Guitar", "Keyboard / Piano", "Vocal Singing", "Tabla", "Violin", "Harmonium",
-  "Bharatanatyam", "Kathak", "Hip-Hop Dance", "Bollywood Dance", "Zumba",
-  "Drawing", "Painting", "Yoga", "Cooking", "Chess", "Public Speaking",
-  "Cricket", "Badminton", "Football", "Swimming", "Karate / Martial Arts", "Fitness Training",
-];
 
-const CLASSES = [
-  "Nursery-KG", "Class 1-5", "Class 6-8", "Class 9-10", "Class 11-12",
-  "College / Graduation", "Competitive Exams (JEE, NEET, UPSC...)", "Hobby & Skill Classes",
-];
-
-const BOARDS = ["CBSE", "ICSE", "UP Board", "UK Board (Uttarakhand)", "IB", "IGCSE", "Other State Board"];
 
 export default function BecomeATutorPage() {
   return (

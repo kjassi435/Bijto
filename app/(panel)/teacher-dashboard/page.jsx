@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import initTeacherDash from "@/lib/dash-teacher.js";
+import { SUBJECT_OPTIONS, CLASS_OPTIONS, BOARD_OPTIONS } from "@/lib/site-data.js";
 
 export default function TeacherDashboardClient() {
   useEffect(() => {
@@ -14,6 +15,7 @@ export default function TeacherDashboardClient() {
   <nav>
     <a className="btn btn-outline btn-sm" href="/find-tutors">Find Tutors</a>
     <a className="btn btn-outline btn-sm" href="/">Home</a>
+    <a className="btn btn-outline btn-sm" href="#notifCard">🔔 Notifications <span id="bellCount">0</span></a>
     <span id="meChip" style={{fontWeight: "700", fontSize: ".9rem"}}></span>
     <button className="btn btn-primary btn-sm" id="logoutBtn" type="button">Logout</button>
   </nav>
@@ -33,12 +35,26 @@ export default function TeacherDashboardClient() {
 
   <div className="dash-card">
     <h2>Nayi Student Enquiries — Accept karein (Subscription me Unlimited)</h2>
-    <p className="small-note" style={{marginBottom: "12px"}}>Ye students ki posted requirements hain. Accept karne par booking + chat ban jayegi, student ko notification jayegi. Pasand na aaye to Pass karein — koi per-lead charge nahi. Abhi launch me subscription free hai, isliye koi payment nahi chal raha.</p>
+    <p className="small-note" style={{marginBottom: "12px"}}>Ye students ki posted requirements hain. Accept karne par proposal student ke paas jayega; student accept karega to booking + chat confirm hogi. Pasand na aaye to Pass karein. Abhi launch me subscription free hai.</p>
+    <div style={{display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "12px"}}>
+      <input id="leadSearch" className="list-search" placeholder="Subject ya student search..." style={{margin: 0}} />
+      <select id="leadCity" style={{border: "1px solid var(--line-2)", borderRadius: "10px", padding: "10px 14px"}}>
+        <option value="">All cities</option><option>Delhi</option><option>Noida</option><option>Gurugram</option><option>Faridabad</option><option>Ghaziabad</option>
+      </select>
+      <label className="check-chip" style={{alignSelf: "center"}}><input type="checkbox" id="leadSameCity" /> Sirf same city</label>
+    </div>
     <div id="leadList"><p className="small-note">Load ho raha hai…</p></div>
   </div>
 
   <div className="dash-card">
     <h2>Meri Bookings (Demo / Classes Calendar)</h2>
+    <div className="tabs" id="bookTabs">
+      <button className="tab on" data-tab="active" type="button">Active</button>
+      <button className="tab" data-tab="completed" type="button">Completed</button>
+      <button className="tab" data-tab="cancelled" type="button">All closed</button>
+      <button className="tab" data-tab="all" type="button">All</button>
+    </div>
+    <input id="bookSearch" className="list-search" placeholder="Student ya subject search karein..." />
     <div id="bookList"><p className="small-note">Load ho raha hai…</p></div>
   </div>
 
@@ -53,6 +69,11 @@ export default function TeacherDashboardClient() {
   </div>
 
   <div className="dash-card">
+    <h2>Messages Inbox</h2>
+    <div id="inboxList"><p className="small-note">Load ho raha hai…</p></div>
+  </div>
+
+  <div className="dash-card">
     <h2>Mera Tutor Profile — Edit karein</h2>
     <p className="small-note" style={{marginBottom: "14px"}}>Yehi details aapki public profile par dikhengi (jab admin approve kare). Highlights me ek line me ek point likhein.</p>
     <form id="profForm">
@@ -61,7 +82,12 @@ export default function TeacherDashboardClient() {
         <div className="field"><label>Mobile</label><input name="phone" type="tel" /></div>
         <div className="field"><label>City</label><select name="city"><option>Delhi</option><option>Noida</option><option>Gurugram</option><option>Faridabad</option><option>Ghaziabad</option></select></div>
         <div className="field"><label>Category</label><select name="category"><option value="academic">Academic Tuition</option><option value="exam">Exam Coaching</option><option value="it">IT Courses</option><option value="languages">Languages</option><option value="music">Music Classes</option><option value="dance">Dance Classes</option><option value="hobby">Arts &amp; Hobbies</option><option value="sports">Sports &amp; Fitness</option></select></div>
-        <div className="field full"><label>Subjects (comma se alag karein)</label><input name="subjects" placeholder="e.g. Mathematics, Class 9-10, CBSE" /></div>
+        <div className="field full"><label>Subjects you teach</label><div className="check-group" id="profSubjects">{SUBJECT_OPTIONS.map(s => <label className="check-chip" key={s}><input type="checkbox" name="profSub" value={s} /><span>{s}</span></label>)}</div></div>
+        <div className="field full"><label>Classes you teach</label><div className="check-group" id="profClasses">{CLASS_OPTIONS.map(s => <label className="check-chip" key={s}><input type="checkbox" name="profClass" value={s} /><span>{s}</span></label>)}</div></div>
+        <div className="field full"><label>Boards</label><div className="check-group" id="profBoards">{BOARD_OPTIONS.map(s => <label className="check-chip" key={s}><input type="checkbox" name="profBoard" value={s} /><span>{s}</span></label>)}</div></div>
+        <div className="field"><label>Profile Photo</label><input id="profPhoto" type="file" accept="image/*" /><img id="profPhotoPreview" alt="" style={{width: "64px", height: "64px", borderRadius: "50%", objectFit: "cover", marginTop: "8px"}} /></div>
+        <div className="field"><label>ID Proof (photo)</label><input id="profIdDoc" type="file" accept="image/*" /><img id="profIdPreview" className="doc-thumb" alt="" /></div>
+        <div className="field"><label>Qualification Certificate (photo)</label><input id="profQualDoc" type="file" accept="image/*" /><img id="profQualPreview" className="doc-thumb" alt="" /></div>
         <div className="field"><label>Qualification</label><input name="qual" placeholder="e.g. M.Sc, B.Ed" /></div>
         <div className="field"><label>Locality / Area</label><input name="locality" /></div>
         <div className="field"><label>Experience (saal)</label><input name="exp" type="number" min="0" max="50" /></div>
@@ -80,7 +106,7 @@ export default function TeacherDashboardClient() {
     <div id="reviewList"><p className="small-note">Load ho raha hai…</p></div>
   </div>
 
-  <div className="dash-card">
+  <div className="dash-card" id="notifCard">
     <h2>Notifications <button className="btn btn-outline btn-sm" id="readAllBtn" type="button" style={{float: "right"}}>Sab read mark karein</button></h2>
     <div id="notifList"><p className="small-note">Load ho raha hai…</p></div>
   </div>

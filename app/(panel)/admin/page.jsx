@@ -39,7 +39,7 @@ export default function AdminClient() {
   </div>
 
   <div className="dash-card">
-    <h2>Sab Users (Students + Teachers + Admins)</h2>
+    <h2>Sab Users (Students + Teachers + Admins) <button className="btn btn-outline btn-sm" id="exportUsers" type="button" style={{float: "right"}}>Export CSV</button></h2>
     <div id="userList"><p className="small-note">Load ho raha hai…</p></div>
   </div>
 
@@ -49,7 +49,7 @@ export default function AdminClient() {
   </div>
 
   <div className="dash-card">
-    <h2>Sab Bookings</h2>
+    <h2>Sab Bookings <button className="btn btn-outline btn-sm" id="exportBookings" type="button" style={{float: "right"}}>Export CSV</button></h2>
     <div id="bookList"><p className="small-note">Load ho raha hai…</p></div>
   </div>
 
@@ -61,6 +61,11 @@ export default function AdminClient() {
   <div className="dash-card">
     <h2>Contact Page Messages</h2>
     <div id="contactList"><p className="small-note">Load ho raha hai…</p></div>
+  </div>
+
+  <div className="dash-card">
+    <h2>Audit Log <span className="small-note">(admin ne kya-kya kiya)</span></h2>
+    <div id="auditList"><p className="small-note">Load ho raha hai…</p></div>
   </div>
 
   <div className="dash-card">

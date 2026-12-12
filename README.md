@@ -54,8 +54,12 @@ public/images     all photos and logos
 ## What works
 
 Real signup/login (hashed passwords, httpOnly session cookie), student panel
-(post requirements, bookings, reschedule/cancel, chat, reviews, notifications),
-teacher panel (profile editing, accepting/passing enquiries, bookings, chat,
-reviews), admin panel (approve/reject teachers, enable/disable users, all
-bookings/reviews/messages). Call & WhatsApp buttons are free deep links
-(`tel:` / `wa.me`). Payment is not implemented yet (launch mode is free).
+(post/cancel requirements, multi-tutor proposals with accept/decline, saved
+tutors, booking tabs + search, reschedule/cancel/complete, chat inbox,
+reviews, notifications, avatar), teacher panel (multi-select subjects/classes/
+boards, photo + ID/qualification document upload, filtered enquiries with
+proposals, bookings tabs, chat inbox, reviews), admin panel (approve/reject
+teachers with document review, edit users + password reset, enable/disable,
+booking override, review moderation, contact-message status, audit log,
+CSV export). Call & WhatsApp buttons are free deep links (`tel:` / `wa.me`).
+Payment is not implemented yet (launch mode is free).

@@ -14,6 +14,7 @@ export default function StudentDashboardClient() {
   <nav>
     <a className="btn btn-outline btn-sm" href="/find-tutors">Find Tutors</a>
     <a className="btn btn-outline btn-sm" href="/">Home</a>
+    <a className="btn btn-outline btn-sm" href="#notifCard">🔔 Notifications <span id="bellCount">0</span></a>
     <span id="meChip" style={{fontWeight: "700", fontSize: ".9rem"}}></span>
     <button className="btn btn-primary btn-sm" id="logoutBtn" type="button">Logout</button>
   </nav>
@@ -53,8 +54,21 @@ export default function StudentDashboardClient() {
   </div>
 
   <div className="dash-card">
+    <h2>Tutor Proposals <span className="badge-s pending" id="proposalCount">0</span></h2>
+    <p className="small-note" style={{marginBottom: "12px"}}>Tutors ne aapki requirements par proposal bheje hain. Compare karke ek tutor ko accept karein.</p>
+    <div id="proposalList"><p className="small-note">Load ho raha hai…</p></div>
+  </div>
+
+  <div className="dash-card">
     <h2>Meri Bookings (Demo / Classes)</h2>
-    <p className="small-note" style={{marginBottom: "12px"}}>Calendar ki tarah: har booking ki date/time yahan dikhti hai. Class khatam hone par “Completed” mark karke tutor ko review dein.</p>
+    <p className="small-note" style={{marginBottom: "12px"}}>Har booking ki date/time yahan dikhti hai. Class khatam hone par “Completed” mark karke tutor ko review dein.</p>
+    <div className="tabs" id="bookTabs">
+      <button className="tab on" data-tab="active" type="button">Active</button>
+      <button className="tab" data-tab="completed" type="button">Completed</button>
+      <button className="tab" data-tab="cancelled" type="button">Cancelled</button>
+      <button className="tab" data-tab="all" type="button">All</button>
+    </div>
+    <input id="bookSearch" className="list-search" placeholder="Tutor ya subject search karein..." />
     <div id="bookList"><p className="small-note">Load ho raha hai…</p></div>
   </div>
 
@@ -69,6 +83,17 @@ export default function StudentDashboardClient() {
   </div>
 
   <div className="dash-card">
+    <h2>Saved Tutors</h2>
+    <p className="small-note" style={{marginBottom: "12px"}}>Tutor profile par “Save” dabao to tutor yahan aa jayega.</p>
+    <div id="savedList"><p className="small-note">Load ho raha hai…</p></div>
+  </div>
+
+  <div className="dash-card">
+    <h2>Messages Inbox</h2>
+    <div id="inboxList"><p className="small-note">Load ho raha hai…</p></div>
+  </div>
+
+  <div className="dash-card" id="notifCard">
     <h2>Notifications <button className="btn btn-outline btn-sm" id="readAllBtn" type="button" style={{float: "right"}}>Sab read mark karein</button></h2>
     <div id="notifList"><p className="small-note">Load ho raha hai…</p></div>
   </div>
@@ -81,6 +106,7 @@ export default function StudentDashboardClient() {
         <div className="field"><label>Mobile</label><input name="phone" type="tel" /></div>
         <div className="field"><label>City</label><input name="city" /></div>
         <div className="field"><label>Email (login)</label><input name="email" disabled={true} /></div>
+        <div className="field"><label>Profile Photo</label><input id="avatarInput" type="file" accept="image/*" /><img id="avatarPreview" alt="" style={{width: "64px", height: "64px", borderRadius: "50%", objectFit: "cover", marginTop: "8px"}} /></div>
       </div>
       <button className="btn btn-outline" type="submit" style={{marginTop: "14px"}}>Profile Save karein</button>
     </form>
