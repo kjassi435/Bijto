@@ -64,6 +64,10 @@ export default function AdminClient() {
   </div>
 
   <div className="dash-card">
+    <h2>Reports / Abuse</h2>
+    <div id="reportList"><p className="small-note">Load ho raha hai…</p></div>
+  </div>
+  <div className="dash-card">
     <h2>Audit Log <span className="small-note">(admin ne kya-kya kiya)</span></h2>
     <div id="auditList"><p className="small-note">Load ho raha hai…</p></div>
   </div>

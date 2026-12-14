@@ -807,3 +807,18 @@ body.drawer-open { overflow: hidden; }
 .check-chip input { accent-color: var(--red); width: 14px; height: 14px; margin: 0; }
 .check-chip:has(input:checked) { background: var(--red-50); border-color: var(--red); color: var(--red-600); }
 .field.err .check-group { outline: 2px solid #F3B4BC; outline-offset: 4px; border-radius: 14px; }
+
+/* ===== Dark mode + toggles ===== */
+body.dark{
+  --ink:#f3f5f7; --ink-2:#d7dce3; --muted:#aeb7c4; --paper:#121417; --paper-warm:#171a1f;
+  --line:#2a2f37; --line-2:#3a414c;
+  background:#0f1115; color:var(--ink);
+}
+body.dark .header, body.dark .topbar, body.dark .dash-top{background:#15181d; border-color:var(--line);}
+body.dark .card, body.dark .dash-card, body.dark .stat-card, body.dark .cat-card, body.dark .tutor-card, body.dark .review-card, body.dark .price-card, body.dark .field input, body.dark .field select, body.dark .field textarea, body.dark .list-search{background:#171a1f; color:var(--ink); border-color:var(--line);}
+body.dark .mega, body.dark .mobile-nav, body.dark .toast{background:#171a1f; color:var(--ink);}
+body.dark .btn-outline{color:var(--ink); border-color:var(--line-2);}
+body.dark .small-note, body.dark .muted{color:var(--muted);}
+.bijto-float-tools{position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.bijto-float-tools button{border:1px solid var(--line-2);background:var(--paper,#fff);color:var(--ink,#111);padding:10px 12px;border-radius:999px;font:700 .78rem Inter,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.12);cursor:pointer}
+body.dark .bijto-float-tools button{background:#1d2128}

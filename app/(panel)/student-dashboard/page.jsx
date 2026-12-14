@@ -79,7 +79,7 @@ export default function StudentDashboardClient() {
       <input id="chatInput" required={true} placeholder="Message likhein..." style={{flex: "1", border: "1px solid var(--line-2)", borderRadius: "10px", padding: "11px 14px", font: "500 .92rem Inter,sans-serif"}} maxLength="2000" />
       <button className="btn btn-primary btn-sm" type="submit">Bhejein</button>
     </form>
-    <p className="small-note" style={{marginTop: "8px"}}>Ye in-app chat hai (database me save hota hai). Bahar WhatsApp par baat karne ke liye booking par WhatsApp button use karein.</p>
+    <p className="small-note" style={{marginTop: "8px"}}>Ye in-app chat hai. Phone number, WhatsApp/Telegram ya kisi aur platform ka contact share karna mana hai — aisa message block ho jayega aur warning milegi. Class ke liye “Join Live Class” button use karein.</p>
   </div>
 
   <div className="dash-card">

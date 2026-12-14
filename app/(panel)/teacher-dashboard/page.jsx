@@ -34,8 +34,9 @@ export default function TeacherDashboardClient() {
   </div>
 
   <div className="dash-card">
-    <h2>Nayi Student Enquiries — Accept karein (Subscription me Unlimited)</h2>
-    <p className="small-note" style={{marginBottom: "12px"}}>Ye students ki posted requirements hain. Accept karne par proposal student ke paas jayega; student accept karega to booking + chat confirm hogi. Pasand na aaye to Pass karein. Abhi launch me subscription free hai.</p>
+    <h2>Nayi Student Enquiries (Leads)</h2>
+    <p className="small-note" style={{marginBottom: "8px"}}>Student ka direct contact nahi dikhta. Lead <b>Unlock</b> karne par naam/phone/details dikhenge (1 credit). Unlock ke baad hi proposal bhej sakte hain. Abhi launch offer free hai — BIJTO admin credits de sakta hai.</p>
+    <div id="planInfo" className="alert-box wait" style={{marginBottom:"12px"}}>Plan load ho raha hai…</div>
     <div style={{display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "12px"}}>
       <input id="leadSearch" className="list-search" placeholder="Subject ya student search..." style={{margin: 0}} />
       <select id="leadCity" style={{border: "1px solid var(--line-2)", borderRadius: "10px", padding: "10px 14px"}}>
@@ -65,7 +66,7 @@ export default function TeacherDashboardClient() {
       <input id="chatInput" required={true} placeholder="Student ko message likhein..." style={{flex: "1", border: "1px solid var(--line-2)", borderRadius: "10px", padding: "11px 14px", font: "500 .92rem Inter,sans-serif"}} maxLength="2000" />
       <button className="btn btn-primary btn-sm" type="submit">Bhejein</button>
     </form>
-    <p className="small-note" style={{marginTop: "8px"}}>Ye in-app chat hai (database me save). WhatsApp par baat ke liye booking par WhatsApp button dabayein — free hai, app khulta hai.</p>
+    <p className="small-note" style={{marginTop: "8px"}}>Ye in-app chat hai. Phone number, WhatsApp/Telegram ya kisi aur platform ka contact share karna mana hai — aisa message block ho jayega aur warning milegi. Class ke liye “Join Live Class” button use karein.</p>
   </div>
 
   <div className="dash-card">
@@ -88,6 +89,8 @@ export default function TeacherDashboardClient() {
         <div className="field"><label>Profile Photo</label><input id="profPhoto" type="file" accept="image/*" /><img id="profPhotoPreview" alt="" style={{width: "64px", height: "64px", borderRadius: "50%", objectFit: "cover", marginTop: "8px"}} /></div>
         <div className="field"><label>ID Proof (photo)</label><input id="profIdDoc" type="file" accept="image/*" /><img id="profIdPreview" className="doc-thumb" alt="" /></div>
         <div className="field"><label>Qualification Certificate (photo)</label><input id="profQualDoc" type="file" accept="image/*" /><img id="profQualPreview" className="doc-thumb" alt="" /></div>
+        <div className="field"><label>Video intro link (YouTube)</label><input name="video_intro" placeholder="https://youtube.com/..." /></div>
+        <div className="field"><label>Availability (slots)</label><input name="availability" placeholder="Mon-Sat 4pm-8pm" /></div>
         <div className="field"><label>Qualification</label><input name="qual" placeholder="e.g. M.Sc, B.Ed" /></div>
         <div className="field"><label>Locality / Area</label><input name="locality" /></div>
         <div className="field"><label>Experience (saal)</label><input name="exp" type="number" min="0" max="50" /></div>
