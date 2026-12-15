@@ -39,7 +39,6 @@ export default function LoginPage() {
             <a className="btn btn-outline btn-block" href="/find-tutors">Browse Tutors</a>
           </div>
           <p className="form-note">New to BIJTO? <a href="/register">Sign up as student</a> · <a href="/become-a-tutor">Join as tutor</a></p>
-          <p className="form-note" style={{marginTop: "8px"}}>Demo accounts: student@bijto.com / Student@123 · admin@bijto.com / Admin@12345</p>
         </form>
       </div>
       <div className="auth-side">

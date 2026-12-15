@@ -237,7 +237,7 @@ export default function BecomeATutorPage() {
             <input name="locality" type="text" placeholder="e.g. Rohini, Sector 7" />
           </div>
           <div className="field full">
-            <label>Subjects you teach <i>*</i> <small style={{fontWeight: 400, color: "var(--muted)"}}>(ek se zyada chun sakte hain)</small></label>
+            <label>Subjects you teach <i>*</i> <small style={{fontWeight: 400, color: "var(--muted)"}}>(you can select more than one)</small></label>
             <div className="check-group" id="subjectsGroup">
               {SUBJECTS.map(s => (
                 <label className="check-chip" key={s}><input type="checkbox" name="subjects" value={s} /><span>{s}</span></label>

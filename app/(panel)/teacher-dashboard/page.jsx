@@ -23,60 +23,60 @@ export default function TeacherDashboardClient() {
 
 <main className="dash-sec">
 <div className="container">
-  <h1 style={{fontSize: "clamp(1.6rem,3vw,2.2rem)"}}>Namaste, <span id="meName" className="grad-word">Teacher</span></h1>
+  <h1 style={{fontSize: "clamp(1.6rem,3vw,2.2rem)"}}>Hello, <span id="meName" className="grad-word">Teacher</span></h1>
   <div id="profStatus" style={{marginTop: "14px"}}></div>
 
   <div className="stat-row">
-    <div className="stat-card"><b id="stLeads">–</b><span>Nayi leads (free)</span></div>
-    <div className="stat-card"><b id="stBook">–</b><span>Meri bookings</span></div>
-    <div className="stat-card"><b id="stRating">–</b><span>Meri rating</span></div>
+    <div className="stat-card"><b id="stLeads">–</b><span>New leads (free)</span></div>
+    <div className="stat-card"><b id="stBook">–</b><span>My bookings</span></div>
+    <div className="stat-card"><b id="stRating">–</b><span>My rating</span></div>
     <div className="stat-card"><b id="stNotif">–</b><span>Unread notifications</span></div>
   </div>
 
   <div className="dash-card">
-    <h2>Nayi Student Enquiries (Leads)</h2>
-    <p className="small-note" style={{marginBottom: "8px"}}>Student ka direct contact nahi dikhta. Lead <b>Unlock</b> karne par naam/phone/details dikhenge (1 credit). Unlock ke baad hi proposal bhej sakte hain. Abhi launch offer free hai — BIJTO admin credits de sakta hai.</p>
-    <div id="planInfo" className="alert-box wait" style={{marginBottom:"12px"}}>Plan load ho raha hai…</div>
+    <h2>New Student Enquiries (Leads)</h2>
+    <p className="small-note" style={{marginBottom: "8px"}}>Student's direct contact is not visible. <b>Unlock</b> a lead to see name/phone/details (1 credit). You can send a proposal only after unlocking. During the launch offer, BIJTO admin can grant free credits.</p>
+    <div id="planInfo" className="alert-box wait" style={{marginBottom:"12px"}}>Loading plan…</div>
     <div style={{display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "12px"}}>
       <input id="leadSearch" className="list-search" placeholder="Subject ya student search..." style={{margin: 0}} />
       <select id="leadCity" style={{border: "1px solid var(--line-2)", borderRadius: "10px", padding: "10px 14px"}}>
         <option value="">All cities</option><option>Delhi</option><option>Noida</option><option>Gurugram</option><option>Faridabad</option><option>Ghaziabad</option>
       </select>
-      <label className="check-chip" style={{alignSelf: "center"}}><input type="checkbox" id="leadSameCity" /> Sirf same city</label>
+      <label className="check-chip" style={{alignSelf: "center"}}><input type="checkbox" id="leadSameCity" /> Same city only</label>
     </div>
-    <div id="leadList"><p className="small-note">Load ho raha hai…</p></div>
+    <div id="leadList"><p className="small-note">Loading…</p></div>
   </div>
 
   <div className="dash-card">
-    <h2>Meri Bookings (Demo / Classes Calendar)</h2>
+    <h2>My Bookings (Demo / Classes Calendar)</h2>
     <div className="tabs" id="bookTabs">
       <button className="tab on" data-tab="active" type="button">Active</button>
       <button className="tab" data-tab="completed" type="button">Completed</button>
       <button className="tab" data-tab="cancelled" type="button">All closed</button>
       <button className="tab" data-tab="all" type="button">All</button>
     </div>
-    <input id="bookSearch" className="list-search" placeholder="Student ya subject search karein..." />
-    <div id="bookList"><p className="small-note">Load ho raha hai…</p></div>
+    <input id="bookSearch" className="list-search" placeholder="Search by student or subject..." />
+    <div id="bookList"><p className="small-note">Loading…</p></div>
   </div>
 
   <div className="dash-card" id="chatPanel" style={{display: "none"}}>
     <h2 id="chatTitle">Chat</h2>
     <div className="chat-box" id="chatMsgs"></div>
     <form id="chatForm" style={{display: "flex", gap: "8px", marginTop: "12px"}}>
-      <input id="chatInput" required={true} placeholder="Student ko message likhein..." style={{flex: "1", border: "1px solid var(--line-2)", borderRadius: "10px", padding: "11px 14px", font: "500 .92rem Inter,sans-serif"}} maxLength="2000" />
-      <button className="btn btn-primary btn-sm" type="submit">Bhejein</button>
+      <input id="chatInput" required={true} placeholder="Type a message to the student..." style={{flex: "1", border: "1px solid var(--line-2)", borderRadius: "10px", padding: "11px 14px", font: "500 .92rem Inter,sans-serif"}} maxLength="2000" />
+      <button className="btn btn-primary btn-sm" type="submit">Send</button>
     </form>
-    <p className="small-note" style={{marginTop: "8px"}}>Ye in-app chat hai. Phone number, WhatsApp/Telegram ya kisi aur platform ka contact share karna mana hai — aisa message block ho jayega aur warning milegi. Class ke liye “Join Live Class” button use karein.</p>
+    <p className="small-note" style={{marginTop: "8px"}}>This is an in-app chat. Sharing phone numbers, WhatsApp/Telegram or any other platform contact is not allowed — such messages will be blocked and you will receive a warning. Use the “Join Live Class” button for the class.</p>
   </div>
 
   <div className="dash-card">
     <h2>Messages Inbox</h2>
-    <div id="inboxList"><p className="small-note">Load ho raha hai…</p></div>
+    <div id="inboxList"><p className="small-note">Loading…</p></div>
   </div>
 
   <div className="dash-card">
-    <h2>Mera Tutor Profile — Edit karein</h2>
-    <p className="small-note" style={{marginBottom: "14px"}}>Yehi details aapki public profile par dikhengi (jab admin approve kare). Highlights me ek line me ek point likhein.</p>
+    <h2>My Tutor Profile — Edit</h2>
+    <p className="small-note" style={{marginBottom: "14px"}}>These exact details will appear on your public profile (once admin approves). Write one highlight per line.</p>
     <form id="profForm">
       <div className="form-grid">
         <div className="field"><label>Poora Naam</label><input name="name" /></div>
@@ -97,21 +97,21 @@ export default function TeacherDashboardClient() {
         <div className="field"><label>Hourly Fee (₹)</label><input name="fee" type="number" min="100" step="50" /></div>
         <div className="field"><label>Teaching Mode</label><select name="mode"><option>All</option><option>Home Tuition</option><option>Online</option><option>Institute</option></select></div>
         <div className="field"><label><input type="checkbox" name="demo" value="1" style={{width: "auto"}} /> Free Demo available hai</label></div>
-        <div className="field full"><label>About (aapke baare me)</label><textarea name="about"></textarea></div>
+        <div className="field full"><label>About You</label><textarea name="about"></textarea></div>
         <div className="field full"><label>Highlights (har line me ek point)</label><textarea name="highlights"></textarea></div>
       </div>
-      <button className="btn btn-primary" type="submit" style={{marginTop: "16px"}}>Profile Save karein</button>
+      <button className="btn btn-primary" type="submit" style={{marginTop: "16px"}}>Save Profile</button>
     </form>
   </div>
 
   <div className="dash-card">
     <h2>Mere Reviews</h2>
-    <div id="reviewList"><p className="small-note">Load ho raha hai…</p></div>
+    <div id="reviewList"><p className="small-note">Loading…</p></div>
   </div>
 
   <div className="dash-card" id="notifCard">
-    <h2>Notifications <button className="btn btn-outline btn-sm" id="readAllBtn" type="button" style={{float: "right"}}>Sab read mark karein</button></h2>
-    <div id="notifList"><p className="small-note">Load ho raha hai…</p></div>
+    <h2>Notifications <button className="btn btn-outline btn-sm" id="readAllBtn" type="button" style={{float: "right"}}>Mark all as read</button></h2>
+    <div id="notifList"><p className="small-note">Loading…</p></div>
   </div>
 
   <div className="dash-card">
@@ -119,9 +119,9 @@ export default function TeacherDashboardClient() {
     <form id="pwForm">
       <div className="form-grid">
         <div className="field"><label>Current password</label><input name="current" type="password" required={true} /></div>
-        <div className="field"><label>Naya password</label><input name="password" type="password" required={true} minLength="6" /></div>
+        <div className="field"><label>New password</label><input name="password" type="password" required={true} minLength="6" /></div>
       </div>
-      <button className="btn btn-outline btn-sm" type="submit" style={{marginTop: "12px"}}>Password Update karein</button>
+      <button className="btn btn-outline btn-sm" type="submit" style={{marginTop: "12px"}}>Update Password</button>
     </form>
   </div>
 </div>

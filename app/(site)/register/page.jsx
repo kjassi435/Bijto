@@ -32,7 +32,7 @@ export default function RegisterPage() {
       </div>
       <div className="form-card">
         <h2>Create your free student account</h2>
-        <p style={{color: "var(--muted)", margin: "8px 0 24px"}}>Account banega aur aapki requirement bhi post ho jayegi — matched tutors aapko dashboard me dikhenge.</p>
+        <p style={{color: "var(--muted)", margin: "8px 0 24px"}}>Your account will be created and your requirement will also be posted — matched tutors will appear in your dashboard.</p>
         <form id="studentRegisterForm">
           <div className="form-grid">
             <div className="field">
