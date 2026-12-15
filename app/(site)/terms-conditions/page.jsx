@@ -22,7 +22,7 @@ export default function TermsConditionsPage() {
       <h2>1. Definitions</h2>
       <p>In these Terms &amp; Conditions, the following expressions have the meanings set out below:</p>
       <ul className="tick-list">
-        <li><b>"Platform"</b> means the website www.bijto.com, its sub-domains, mobile applications and all related services operated by BIJTO PVT LTD.</li>
+        <li><b>"Platform"</b> means the website bijto.com, its sub-domains, mobile applications and all related services operated by BIJTO PVT LTD.</li>
         <li><b>"Tutor"</b> means any tutor, trainer, teacher or institute that creates a profile on the Platform to offer teaching services.</li>
         <li><b>"Student"</b> means any student, parent or guardian who uses the Platform to search for, enquire about or engage a Tutor.</li>
         <li><b>"Lead"</b> means a verified enquiry containing a Student's learning requirement and contact details, delivered to a Tutor.</li>

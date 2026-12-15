@@ -2,7 +2,7 @@ import "../css/style.css";
 import "./panels.css";
 
 export const metadata = {
-  metadataBase: new URL("https://www.bijto.com"),
+  metadataBase: new URL("https://bijto.com"),
   title: "BIJTO — Find Best Home Tutors, Trainers & Institutes Near You",
   description: "Find verified home tutors at your doorstep across Delhi NCR. Free demo class for students. Simple ₹99/month subscription for tutors.",
   icons: {

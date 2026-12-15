@@ -20,7 +20,7 @@ export default function DisclaimerPage() {
     <div className="doc">
 
       <h2>1. General</h2>
-      <p>The information provided on <b>www.bijto.com</b> is for general guidance about the Platform and the learning services listed on it. While BIJTO Pvt. Ltd., Budaun, Uttar Pradesh, works to keep all listings and content accurate and current, we make no representations or warranties of any kind — express or implied — about the completeness, accuracy, reliability or availability of the website or its information. Your use of the Platform is entirely at your own risk.</p>
+      <p>The information provided on <b>bijto.com</b> is for general guidance about the Platform and the learning services listed on it. While BIJTO Pvt. Ltd., Budaun, Uttar Pradesh, works to keep all listings and content accurate and current, we make no representations or warranties of any kind — express or implied — about the completeness, accuracy, reliability or availability of the website or its information. Your use of the Platform is entirely at your own risk.</p>
 
       <h2>2. Tutor Profiles</h2>
       <p>BIJTO verifies each tutor's phone number, email address, government-issued identity and stated qualifications before granting the "Verified" badge. However, this screening <b>does not guarantee</b> teaching outcomes, results, conduct or the continued accuracy of any profile. Before starting regular classes, we strongly recommend that students and parents check the tutor's photo identification at the first session and <b>take the free demo class</b> that every tutor on the Platform offers. Any tuition agreement — fees, schedule, syllabus and refund of tuition — is formed strictly between the student and the tutor, and BIJTO is not a party to it.</p>

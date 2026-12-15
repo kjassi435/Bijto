@@ -1,5 +1,5 @@
 export default function sitemap() {
-  const base = "https://www.bijto.com";
+  const base = "https://bijto.com";
   const routes = [
     "", "/find-tutors", "/categories", "/category-detail", "/tutor-profile",
     "/become-a-tutor", "/register", "/login", "/pricing", "/how-it-works",

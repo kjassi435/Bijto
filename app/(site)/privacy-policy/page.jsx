@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
     <div className="doc">
 
       <h2>1. Introduction</h2>
-      <p>BIJTO PVT LTD ("BIJTO", "we", "us" or "our"), a company incorporated in India with its registered office in Budaun, Uttar Pradesh, operates the website <b>www.bijto.com</b> (the "Platform"), a learning marketplace that connects students and parents with tutors, trainers and institutes. This Privacy Policy explains what personal information we collect when you use the Platform, how we use it, with whom we share it, and the choices you have.</p>
+      <p>BIJTO PVT LTD ("BIJTO", "we", "us" or "our"), a company incorporated in India with its registered office in Budaun, Uttar Pradesh, operates the website <b>bijto.com</b> (the "Platform"), a learning marketplace that connects students and parents with tutors, trainers and institutes. This Privacy Policy explains what personal information we collect when you use the Platform, how we use it, with whom we share it, and the choices you have.</p>
       <p>This policy is issued in accordance with the Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000 together with the rules made thereunder. It applies to all visitors, students, parents and tutors who use the Platform. By using bijto.com, you consent to the practices described in this policy. This policy is effective from 1 January 2026.</p>
 
       <h2>2. Information We Collect</h2>
