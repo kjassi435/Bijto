@@ -68,7 +68,7 @@ export default function PricingPage() {
           <li>Performance badges &amp; verified status</li>
           <li>Dedicated WhatsApp support</li>
         </ul>
-        <a className="btn btn-outline btn-block" href="/become-a-tutor">Join Now — Free Until Launch Ends</a>
+        <a className="btn btn-outline btn-block" href="/teacher-dashboard?subscribe=1">Subscribe ₹99/month — 20 Leads</a>
       </div>
     </div>
   </div>

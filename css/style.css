@@ -503,6 +503,8 @@ body.drawer-open { overflow: hidden; }
   background: rgba(255,255,255,.08); color: #fff; transition: .25s; border: 1px solid rgba(255,255,255,.12);
 }
 .f-social a:hover { background: var(--red-600); transform: translateY(-3px); }
+.f-social a.soc-fb:hover { background: #1877F2; border-color: #1877F2; }
+.f-social a.soc-insta:hover { background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5); border-color: transparent; }
 .f-social svg { width: 17px; height: 17px; }
 .f-col h4 { color: #fff; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 16px; }
 .f-col a { display: block; color: #E5C4CA; font-size: .88rem; padding: 5px 0; transition: color .2s, transform .2s; }
